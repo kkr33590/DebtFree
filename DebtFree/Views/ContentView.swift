@@ -11,18 +11,11 @@ struct ContentView: View {
     }
 
     var body: some View {
-        TabView {
-            DashboardView()
-                .tabItem { Label("Home", systemImage: "house.fill") }
-            LoansView()
-                .tabItem { Label("Loans", systemImage: "list.bullet.rectangle.fill") }
-            CalendarView()
-                .tabItem { Label("Calendar", systemImage: "calendar") }
-        }
-        .tint(Theme.brand)
-        .task(id: signature) {
-            await NotificationManager.requestAuthorization()
-            await NotificationManager.reschedule(for: loans)
-        }
+        MainView()
+            .tint(Theme.brand)
+            .task(id: signature) {
+                await NotificationManager.requestAuthorization()
+                await NotificationManager.reschedule(for: loans)
+            }
     }
 }
