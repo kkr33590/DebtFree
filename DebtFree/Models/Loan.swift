@@ -3,7 +3,7 @@ import SwiftData
 import SwiftUI
 
 enum LoanType: String, CaseIterable, Identifiable {
-    case home, vehicle, personal, education, gold, card, chitty, other
+    case home, vehicle, personal, education, gold, card, chitty, payLater, other
 
     var id: String { rawValue }
 
@@ -16,6 +16,7 @@ enum LoanType: String, CaseIterable, Identifiable {
         case .gold: return "Gold loan"
         case .card: return "Credit card"
         case .chitty: return "Chitty / Kuri"
+        case .payLater: return "Pay Later"
         case .other: return "Other"
         }
     }
@@ -29,6 +30,7 @@ enum LoanType: String, CaseIterable, Identifiable {
         case .gold: return "star.circle.fill"
         case .card: return "creditcard.fill"
         case .chitty: return "person.3.fill"
+        case .payLater: return "bag.fill"
         case .other: return "banknote.fill"
         }
     }
@@ -42,6 +44,7 @@ enum LoanType: String, CaseIterable, Identifiable {
         case .gold: return .orange
         case .card: return .pink
         case .chitty: return .green
+        case .payLater: return .cyan
         case .other: return .gray
         }
     }
@@ -62,6 +65,7 @@ final class Loan {
     var isClosed: Bool = false
     var createdAt: Date = Date()
     var lastPaidDate: Date?
+    var creditLimit: Double = 0
 
     init(name: String, lender: String, type: LoanType, principal: Double,
          balance: Double, emi: Double, interestRate: Double, dueDay: Int) {
