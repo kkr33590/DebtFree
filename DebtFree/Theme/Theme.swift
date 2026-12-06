@@ -65,13 +65,23 @@ enum Theme {
 }
 
 extension View {
+    /// Card look. On iOS 26+ it uses Apple's Liquid Glass, on older iOS the green frosted card.
+    @ViewBuilder
     func cardStyle() -> some View {
-        self
-            .padding(18)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Theme.border))
-            .shadow(color: .black.opacity(0.05), radius: 12, y: 4)
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        if #available(iOS 26.0, *) {
+            self
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .glassEffect(.regular, in: shape)
+        } else {
+            self
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.card, in: shape)
+                .overlay(shape.stroke(Theme.border))
+                .shadow(color: .black.opacity(0.05), radius: 12, y: 4)
+        }
     }
 }
 
@@ -97,8 +107,4 @@ struct SoftButtonStyle: ButtonStyle {
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
             .background(Color.dynamic(light: .white, dark: Color.white.opacity(0.12)),
-                        in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Theme.border))
-            .opacity(configuration.isPressed ? 0.6 : 1)
-    }
-}
+                        in: RoundedRectangle(cornerRadius: 12,
