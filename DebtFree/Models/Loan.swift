@@ -61,6 +61,7 @@ final class Loan {
     var nextDueDate: Date
     var isClosed: Bool = false
     var createdAt: Date = Date()
+    var lastPaidDate: Date?
 
     init(name: String, lender: String, type: LoanType, principal: Double,
          balance: Double, emi: Double, interestRate: Double, dueDay: Int) {
@@ -88,6 +89,16 @@ final class Loan {
         return max(0, min(1, 1 - balance / principal))
     }
 
+    /// Estimated number of EMIs left.
+    var monthsLeft: Int? {
+        guard emi > 0, balance > 0 else { return nil }
+        let r = interestRate / 1200
+        if r == 0 { return Int(ceil(balance / emi)) }
+        let x = 1 - balance * r / emi
+        guard x > 0 else { return nil }
+        return Int(ceil(-log(x) / log(1 + r)))
+    }
+
     /// First due date: this month's due day if it is still ahead, otherwise next month.
     static func firstDueDate(dueDay: Int, from now: Date = Date()) -> Date {
         let cal = Calendar.current
@@ -101,6 +112,7 @@ final class Loan {
 
     /// Reduces the balance by the principal part of one EMI and moves the due date forward.
     func markPaid() {
+        lastPaidDate = Date()
         let monthlyInterest = balance * interestRate / 1200
         let principalPart = max(0, min(balance, emi - monthlyInterest))
         balance -= principalPart
