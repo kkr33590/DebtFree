@@ -1,18 +1,73 @@
 import SwiftUI
 import SwiftData
 
+enum DebtSection {
+    case loans, cards, chitty, payLater
+
+    var title: String {
+        switch self {
+        case .loans: return "Loans & EMIs"
+        case .cards: return "Credit Cards"
+        case .chitty: return "Chitty & Kuri"
+        case .payLater: return "Pay Later"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .loans: return "Home, vehicle, personal, education, gold loans and cooperative bank loans."
+        case .cards: return "Limit, current bill and due date for each card."
+        case .chitty: return "KSFE and private chitty or kuri."
+        case .payLater: return "Amazon Pay Later, Flipkart Pay Later, Simpl, LazyPay and similar."
+        }
+    }
+
+    var addButton: String {
+        switch self {
+        case .loans: return "+ Add loan"
+        case .cards: return "+ Add card"
+        case .chitty: return "+ Add chitty"
+        case .payLater: return "+ Add due"
+        }
+    }
+
+    var addTitle: String {
+        switch self {
+        case .loans: return "Add Loan"
+        case .cards: return "Add Card"
+        case .chitty: return "Add Chitty"
+        case .payLater: return "Add Pay Later"
+        }
+    }
+
+    var types: [LoanType] {
+        switch self {
+        case .loans: return [.home, .vehicle, .personal, .education, .gold, .other]
+        case .cards: return [.card]
+        case .chitty: return [.chitty]
+        case .payLater: return [.payLater]
+        }
+    }
+}
+
 struct LoansView: View {
-    @Query(sort: \Loan.nextDueDate) private var loans: [Loan]
+    let section: DebtSection
+
+    @Query(sort: \Loan.nextDueDate) private var allLoans: [Loan]
     @State private var showAdd = false
+
+    private var loans: [Loan] {
+        allLoans.filter { section.types.contains($0.type) }
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("Loans & EMIs")
+                    Text(section.title)
                         .font(.system(size: 34, weight: .light, design: .rounded))
                         .foregroundStyle(Theme.ink)
-                    Text("Home, vehicle, personal, education, gold loans and cooperative bank loans.")
+                    Text(section.subtitle)
                         .foregroundStyle(Theme.muted)
 
                     VStack(alignment: .leading, spacing: 14) {
@@ -20,7 +75,7 @@ struct LoansView: View {
                             Text("Your list").font(.title3.weight(.medium))
                             Spacer()
                             Button { showAdd = true } label: {
-                                Text("+ Add loan")
+                                Text(section.addButton)
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(.white)
                                     .padding(.horizontal, 16)
@@ -30,7 +85,7 @@ struct LoansView: View {
                             }
                         }
                         if loans.isEmpty {
-                            Text("No loans yet. Tap + Add loan to start.")
+                            Text("Nothing here yet. Tap the green button to add one.")
                                 .foregroundStyle(Theme.muted)
                         }
                         ForEach(loans) { loan in
@@ -46,7 +101,7 @@ struct LoansView: View {
             .background(Theme.background)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Loan.self) { LoanDetailView(loan: $0) }
-            .sheet(isPresented: $showAdd) { AddLoanView() }
+            .sheet(isPresented: $showAdd) { AddLoanView(section: section) }
         }
     }
 }
@@ -55,11 +110,43 @@ private struct LoanCard: View {
     let loan: Loan
 
     private var endText: String? {
-        guard !loan.isClosed, let n = loan.monthsLeft else { return nil }
+        guard !loan.isClosed, loan.type != .card, let n = loan.monthsLeft else { return nil }
         let end = Calendar.current.date(byAdding: .month, value: max(0, n - 1),
                                         to: loan.nextDueDate) ?? loan.nextDueDate
-        return "About \(n) EMIs left · Ends about "
+        return "About \(n) payments left · Ends about "
             + end.formatted(.dateTime.month(.abbreviated).year())
+    }
+
+    private var usedFraction: Double? {
+        guard loan.type == .card, loan.creditLimit > 0 else { return nil }
+        return min(1, loan.balance / loan.creditLimit)
+    }
+
+    private var gaugeColor: Color {
+        guard let f = usedFraction else { return Theme.accent }
+        if f <= 0.3 { return Theme.accent }
+        if f <= 0.5 { return Theme.gold }
+        return Color.red
+    }
+
+    private var stats: [(String, String)] {
+        switch loan.type {
+        case .card:
+            let hasLimit = loan.creditLimit > 0
+            let used = hasLimit ? "\(Int(loan.balance / loan.creditLimit * 100))%" : "-"
+            return [("Bill", Money.format(loan.balance)),
+                    ("Limit", hasLimit ? Money.format(loan.creditLimit) : "-"),
+                    ("Used", used)]
+        case .chitty:
+            let left = loan.monthsLeft.map { "\($0)" } ?? "-"
+            return [("Still to pay", Money.format(loan.balance)),
+                    ("Monthly", Money.format(loan.emi)),
+                    ("Months left", left)]
+        default:
+            return [("Balance", Money.format(loan.balance)),
+                    ("EMI", Money.format(loan.emi)),
+                    ("Interest", String(format: "%.1f%%", loan.interestRate))]
+        }
     }
 
     var body: some View {
@@ -85,9 +172,18 @@ private struct LoanCard: View {
             }
 
             HStack(alignment: .top) {
-                stat("Balance", Money.format(loan.balance))
-                stat("EMI", Money.format(loan.emi))
-                stat("Interest", String(format: "%.1f%%", loan.interestRate))
+                ForEach(Array(stats.enumerated()), id: \.offset) { _, item in
+                    stat(item.0, item.1)
+                }
+            }
+
+            if let used = usedFraction {
+                VStack(alignment: .leading, spacing: 6) {
+                    ProgressView(value: used).tint(gaugeColor)
+                    Text("Try to keep each card under 30% of its limit.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.muted)
+                }
             }
 
             VStack(alignment: .leading, spacing: 4) {
