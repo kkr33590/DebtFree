@@ -90,21 +90,27 @@ struct Chip: View {
     let color: Color
 
     var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 8, style: .continuous)
         Text(text)
             .font(.caption.weight(.medium))
             .foregroundStyle(color)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .background(color.opacity(0.15), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .background(color.opacity(0.15), in: shape)
     }
 }
 
 struct SoftButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        let fill = Color.dynamic(light: .white, dark: Color.white.opacity(0.12))
         configuration.label
             .font(.subheadline.weight(.medium))
             .foregroundStyle(Theme.ink)
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
-            .background(Color.dynamic(light: .white, dark: Color.white.opacity(0.12)),
-                        in: RoundedRectangle(cornerRadius: 12,
+            .background(fill, in: shape)
+            .overlay(shape.stroke(Theme.border))
+            .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
