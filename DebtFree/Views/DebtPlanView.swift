@@ -8,13 +8,15 @@ enum PlanStrategy: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     var title: String {
-        self == .avalanche ? "Highest interest" : "Smallest balance"
+        self == .avalanche
+            ? String(localized: "Highest interest")
+            : String(localized: "Smallest balance")
     }
 
     var hint: String {
         self == .avalanche
-            ? "Highest interest first (avalanche) saves the most money."
-            : "Smallest balance first (snowball) clears debts quickly and keeps you motivated."
+            ? String(localized: "Highest interest first (avalanche) saves the most money.")
+            : String(localized: "Smallest balance first (snowball) clears debts quickly and keeps you motivated.")
     }
 }
 
@@ -155,9 +157,10 @@ struct DebtPlanView: View {
                 TextField("0", text: $extra)
                     .keyboardType(.decimalPad)
                     .padding(12)
-                    .background(Color.dynamic(light: .white, dark: Color.white.opacity(0.10)),
+                    .background(Theme.field,
                                 in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.border))
+                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(Theme.border, lineWidth: 0.75))
             }
 
             Text("Which debt first?")
@@ -212,7 +215,8 @@ struct DebtPlanView: View {
     }
 
     private func statsCard(plan: PlanResult, base: PlanResult) -> some View {
-        VStack(spacing: 12) {
+        let sooner = max(0, base.months - plan.months)
+        return VStack(spacing: 12) {
             row("Extra each month", Money.format(extraValue))
             Divider()
             row("Total interest", plan.finished ? Money.format(plan.totalInterest) : "-")
@@ -223,7 +227,7 @@ struct DebtPlanView: View {
                     highlight: true)
                 Divider()
                 row("Debt-free sooner by",
-                    "\(max(0, base.months - plan.months)) months",
+                    String(localized: "\(sooner) months"),
                     highlight: true)
             }
         }
@@ -231,7 +235,7 @@ struct DebtPlanView: View {
         .foregroundStyle(Theme.ink)
     }
 
-    private func row(_ title: String, _ value: String, highlight: Bool = false) -> some View {
+    private func row(_ title: LocalizedStringKey, _ value: String, highlight: Bool = false) -> some View {
         HStack {
             Text(title).foregroundStyle(Theme.muted)
             Spacer()
@@ -259,8 +263,9 @@ struct DebtPlanView: View {
     }
 
     private func chartCard(plan: PlanResult, base: PlanResult) -> some View {
-        let data = points(plan.balances, "With your plan")
-            + points(base.balances, "Without extra payment")
+        let nameA = String(localized: "With your plan")
+        let nameB = String(localized: "Without extra payment")
+        let data = points(plan.balances, nameA) + points(base.balances, nameB)
         return VStack(alignment: .leading, spacing: 12) {
             Text("Your road to debt-free").font(.title3.weight(.medium))
             Text("How your total debt comes down month by month.")
@@ -272,8 +277,8 @@ struct DebtPlanView: View {
                     .foregroundStyle(by: .value("Plan", p.series))
             }
             .chartForegroundStyleScale([
-                "With your plan": Theme.accent,
-                "Without extra payment": Theme.gold
+                nameA: Theme.accent,
+                nameB: Theme.gold
             ])
             .chartYAxis {
                 AxisMarks(position: .leading) { value in
