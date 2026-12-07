@@ -7,6 +7,14 @@ extension Color {
     }
 }
 
+enum Keyboard {
+    static func dismiss() {
+        UIApplication.shared.sendAction(
+            #selector(UIResponder.resignFirstResponder),
+            to: nil, from: nil, for: nil)
+    }
+}
+
 enum Money {
     private static let formatter: NumberFormatter = {
         let f = NumberFormatter()
@@ -45,10 +53,12 @@ enum Theme {
         light: Color(red: 0.30, green: 0.42, blue: 0.34),
         dark: Color(red: 0.65, green: 0.75, blue: 0.69))
 
-    static let card = Color.dynamic(light: Color.white.opacity(0.78),
+    static let card = Color.dynamic(light: Color.white.opacity(0.88),
                                     dark: Color.white.opacity(0.07))
     static let border = Color.dynamic(light: Color(red: 0.78, green: 0.90, blue: 0.82),
                                       dark: Color.white.opacity(0.10))
+    static let field = Color.dynamic(light: Color.white,
+                                     dark: Color.white.opacity(0.12))
 
     static let gradient = LinearGradient(
         colors: [brand, Color(red: 0.04, green: 0.28, blue: 0.16)],
@@ -65,23 +75,15 @@ enum Theme {
 }
 
 extension View {
-    /// Card look. On iOS 26+ it uses Apple's Liquid Glass, on older iOS the green frosted card.
-    @ViewBuilder
+    /// Light and fast card: solid fill and a thin border. No glass and no blur shadow,
+    /// so long lists scroll smoothly.
     func cardStyle() -> some View {
-        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
-        if #available(iOS 26.0, *) {
-            self
-                .padding(18)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .glassEffect(.regular, in: shape)
-        } else {
-            self
-                .padding(18)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Theme.card, in: shape)
-                .overlay(shape.stroke(Theme.border))
-                .shadow(color: .black.opacity(0.05), radius: 12, y: 4)
-        }
+        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        return self
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.card, in: shape)
+            .overlay(shape.strokeBorder(Theme.border, lineWidth: 0.75))
     }
 }
 
@@ -103,14 +105,15 @@ struct Chip: View {
 struct SoftButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
-        let fill = Color.dynamic(light: .white, dark: Color.white.opacity(0.12))
         configuration.label
             .font(.subheadline.weight(.medium))
             .foregroundStyle(Theme.ink)
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
-            .background(fill, in: shape)
-            .overlay(shape.stroke(Theme.border))
-            .opacity(configuration.isPressed ? 0.6 : 1)
+            .background(Theme.field, in: shape)
+            .overlay(shape.strokeBorder(Theme.border, lineWidth: 0.75))
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .opacity(configuration.isPressed ? 0.85 : 1)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
