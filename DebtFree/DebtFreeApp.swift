@@ -7,6 +7,6 @@ struct DebtFreeApp: App {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(for: Loan.self)
+        .modelContainer(for: [Loan.self, MoneyEntry.self])
     }
 }
