@@ -61,15 +61,16 @@ struct EMICalculatorView: View {
         .foregroundStyle(Theme.ink)
     }
 
-    private func field(_ title: String, text: Binding<String>) -> some View {
+    private func field(_ title: LocalizedStringKey, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.subheadline).foregroundStyle(Theme.muted)
             TextField("0", text: text)
                 .keyboardType(.decimalPad)
                 .padding(12)
-                .background(Color.dynamic(light: .white, dark: Color.white.opacity(0.10)),
+                .background(Theme.field,
                             in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.border))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(Theme.border, lineWidth: 0.75))
         }
     }
 
@@ -102,7 +103,7 @@ struct EMICalculatorView: View {
         .background(Theme.gradient, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
-    private func summary(_ title: String, _ value: String) -> some View {
+    private func summary(_ title: LocalizedStringKey, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.caption).foregroundStyle(.white.opacity(0.75))
             Text(value)
