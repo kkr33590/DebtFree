@@ -67,8 +67,15 @@ struct LoanDetailView: View {
             Text(Money.format(loan.balance))
                 .font(.system(size: 34, weight: .bold, design: .rounded))
             ProgressView(value: loan.paidFraction).tint(Theme.brand)
-            Text(loan.isClosed ? "Fully paid. Congratulations!" : "\(Int(loan.paidFraction * 100))% paid off")
-                .font(.footnote).foregroundStyle(Theme.muted)
+            Group {
+                if loan.isClosed {
+                    Text("Fully paid. Congratulations!")
+                } else {
+                    Text("\(Int(loan.paidFraction * 100))% paid off")
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(Theme.muted)
         }
         .cardStyle()
         .foregroundStyle(Theme.ink)
@@ -83,10 +90,11 @@ struct LoanDetailView: View {
             }
             if loan.type != .card && loan.type != .chitty {
                 Divider()
-                row("Interest rate", String(format: "%.2f%% per year", loan.interestRate))
+                row("Interest rate",
+                    String(format: String(localized: "%.2f%% per year"), loan.interestRate))
             }
             Divider()
-            row("Due day", "\(loan.dueDay) of every month")
+            row("Due day", String(localized: "\(loan.dueDay) of every month"))
             if !loan.isClosed {
                 Divider()
                 row("Next due", loan.nextDueDate.formatted(date: .abbreviated, time: .omitted))
@@ -98,7 +106,7 @@ struct LoanDetailView: View {
         .foregroundStyle(Theme.ink)
     }
 
-    private func row(_ title: String, _ value: String) -> some View {
+    private func row(_ title: LocalizedStringKey, _ value: String) -> some View {
         HStack {
             Text(title).foregroundStyle(Theme.muted)
             Spacer()
