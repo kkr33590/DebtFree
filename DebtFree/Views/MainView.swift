@@ -11,16 +11,16 @@ enum AppScreen: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .dashboard: return "Dashboard"
-        case .calendar: return "Calendar"
-        case .plan: return "Debt-Free Plan"
-        case .calculator: return "EMI Calculator"
-        case .loans: return "Loans & EMIs"
-        case .cards: return "Credit Cards"
-        case .chitty: return "Chitty & Kuri"
-        case .payLater: return "Pay Later"
-        case .lent: return "Lent & Borrowed"
-        case .backup: return "Backup"
+        case .dashboard: return String(localized: "Dashboard")
+        case .calendar: return String(localized: "Calendar")
+        case .plan: return String(localized: "Debt-Free Plan")
+        case .calculator: return String(localized: "EMI Calculator")
+        case .loans: return String(localized: "Loans & EMIs")
+        case .cards: return String(localized: "Credit Cards")
+        case .chitty: return String(localized: "Chitty & Kuri")
+        case .payLater: return String(localized: "Pay Later")
+        case .lent: return String(localized: "Lent & Borrowed")
+        case .backup: return String(localized: "Backup")
         }
     }
 
@@ -40,10 +40,24 @@ enum AppScreen: String, CaseIterable, Identifiable {
     }
 }
 
+private enum AppLanguage {
+    /// The language the app was opened with.
+    static var isMalayalam: Bool {
+        Bundle.main.preferredLocalizations.first == "ml"
+    }
+
+    /// Takes effect the next time the app is opened.
+    static func set(malayalam: Bool) {
+        UserDefaults.standard.set(malayalam ? ["ml"] : ["en"], forKey: "AppleLanguages")
+    }
+}
+
 struct MainView: View {
     @State private var screen: AppScreen = .dashboard
     /// Screens opened at least once. They stay alive, so switching back is instant.
     @State private var visited: Set<AppScreen> = [.dashboard]
+    @State private var chosenMalayalam: Bool = AppLanguage.isMalayalam
+    @State private var showRestartAlert = false
 
     @Namespace private var topNS
     @Namespace private var bottomNS
@@ -64,6 +78,11 @@ struct MainView: View {
                 .padding(.bottom, 4)
         }
         .sensoryFeedback(.selection, trigger: screen)
+        .alert("Language / ഭാഷ", isPresented: $showRestartAlert) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(verbatim: "Close the app completely (swipe it up in the app switcher) and open it again to apply the language.\n\nഭാഷ മാറാൻ ആപ്പ് പൂർണ്ണമായി അടച്ച് (App Switcher-ൽ മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്ത്) വീണ്ടും തുറക്കുക.")
+        }
     }
 
     private func select(_ item: AppScreen) {
@@ -73,6 +92,13 @@ struct MainView: View {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
             screen = item
         }
+    }
+
+    private func setLanguage(malayalam: Bool) {
+        guard chosenMalayalam != malayalam else { return }
+        chosenMalayalam = malayalam
+        AppLanguage.set(malayalam: malayalam)
+        showRestartAlert = true
     }
 
     // MARK: Header
@@ -94,10 +120,34 @@ struct MainView: View {
                     .foregroundStyle(Theme.muted)
             }
             Spacer()
+            languageToggle
         }
         .padding(.horizontal, 20)
         .padding(.top, 8)
         .padding(.bottom, 10)
+    }
+
+    private var languageToggle: some View {
+        HStack(spacing: 2) {
+            languageButton("EN", selected: !chosenMalayalam) { setLanguage(malayalam: false) }
+            languageButton("മല", selected: chosenMalayalam) { setLanguage(malayalam: true) }
+        }
+        .padding(3)
+        .background(Theme.card, in: Capsule())
+        .overlay(Capsule().strokeBorder(Theme.border, lineWidth: 0.75))
+    }
+
+    private func languageButton(_ title: String, selected: Bool,
+                                action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(verbatim: title)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(selected ? Color.white : Theme.ink)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(selected ? Theme.brand : Color.clear, in: Capsule())
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: Top tabs
