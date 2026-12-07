@@ -26,6 +26,10 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        UIAppFonts:
+          - ProductSans-Regular.ttf
+          - ProductSans-Bold.ttf
+          - ProductSans-BoldItalic.ttf
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.debtfree.app
