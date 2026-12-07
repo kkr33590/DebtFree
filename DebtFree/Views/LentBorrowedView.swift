@@ -115,14 +115,21 @@ private struct EntryRow: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(entry.isLent ? "Collect from \(entry.person)" : "Pay to \(entry.person)")
-                    .font(.headline.weight(.regular))
-                    .lineLimit(1)
+                Group {
+                    if entry.isLent {
+                        Text("Collect from \(entry.person)")
+                    } else {
+                        Text("Pay to \(entry.person)")
+                    }
+                }
+                .font(.headline.weight(.regular))
+                .lineLimit(1)
+
                 HStack(spacing: 8) {
-                    Chip(text: entry.isLent ? "I lent" : "I borrowed",
+                    Chip(text: entry.isLent ? String(localized: "I lent") : String(localized: "I borrowed"),
                          color: entry.isLent ? Theme.purple : Theme.orange)
                     if let due = entry.dueDate, !entry.isSettled {
-                        Text("Due " + due.formatted(.dateTime.day().month(.abbreviated)))
+                        Text("Due \(due.formatted(.dateTime.day().month(.abbreviated)))")
                             .font(.caption)
                             .foregroundStyle(isOverdue ? Color.red : Theme.muted)
                     }
@@ -140,7 +147,7 @@ private struct EntryRow: View {
             VStack(alignment: .trailing, spacing: 6) {
                 Text(Money.format(entry.amount))
                     .font(.subheadline.weight(.medium))
-                Button(entry.isSettled ? "Undo" : "Mark settled") {
+                Button(entry.isSettled ? String(localized: "Undo") : String(localized: "Mark settled")) {
                     entry.isSettled.toggle()
                     entry.settledDate = entry.isSettled ? Date() : nil
                 }
@@ -181,7 +188,9 @@ struct AddMoneyEntryView: View {
                     .pickerStyle(.segmented)
                 }
                 Section("Details") {
-                    TextField(isLent ? "Who owes you?" : "Who did you borrow from?", text: $person)
+                    TextField(isLent ? String(localized: "Who owes you?")
+                                     : String(localized: "Who did you borrow from?"),
+                              text: $person)
                     TextField("Amount (₹)", text: $amount).keyboardType(.decimalPad)
                     TextField("Note (optional)", text: $note)
                 }
