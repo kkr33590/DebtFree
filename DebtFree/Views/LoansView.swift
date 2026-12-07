@@ -6,37 +6,41 @@ enum DebtSection {
 
     var title: String {
         switch self {
-        case .loans: return "Loans & EMIs"
-        case .cards: return "Credit Cards"
-        case .chitty: return "Chitty & Kuri"
-        case .payLater: return "Pay Later"
+        case .loans: return String(localized: "Loans & EMIs")
+        case .cards: return String(localized: "Credit Cards")
+        case .chitty: return String(localized: "Chitty & Kuri")
+        case .payLater: return String(localized: "Pay Later")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .loans: return "Home, vehicle, personal, education, gold loans and cooperative bank loans."
-        case .cards: return "Limit, current bill and due date for each card."
-        case .chitty: return "KSFE and private chitty or kuri."
-        case .payLater: return "Amazon Pay Later, Flipkart Pay Later, Simpl, LazyPay and similar."
+        case .loans:
+            return String(localized: "Home, vehicle, personal, education, gold loans and cooperative bank loans.")
+        case .cards:
+            return String(localized: "Limit, current bill and due date for each card.")
+        case .chitty:
+            return String(localized: "KSFE and private chitty or kuri.")
+        case .payLater:
+            return String(localized: "Amazon Pay Later, Flipkart Pay Later, Simpl, LazyPay and similar.")
         }
     }
 
     var addButton: String {
         switch self {
-        case .loans: return "+ Add loan"
-        case .cards: return "+ Add card"
-        case .chitty: return "+ Add chitty"
-        case .payLater: return "+ Add due"
+        case .loans: return String(localized: "+ Add loan")
+        case .cards: return String(localized: "+ Add card")
+        case .chitty: return String(localized: "+ Add chitty")
+        case .payLater: return String(localized: "+ Add due")
         }
     }
 
     var addTitle: String {
         switch self {
-        case .loans: return "Add Loan"
-        case .cards: return "Add Card"
-        case .chitty: return "Add Chitty"
-        case .payLater: return "Add Pay Later"
+        case .loans: return String(localized: "Add Loan")
+        case .cards: return String(localized: "Add Card")
+        case .chitty: return String(localized: "Add Chitty")
+        case .payLater: return String(localized: "Add Pay Later")
         }
     }
 
@@ -113,8 +117,8 @@ private struct LoanCard: View {
         guard !loan.isClosed, loan.type != .card, let n = loan.monthsLeft else { return nil }
         let end = Calendar.current.date(byAdding: .month, value: max(0, n - 1),
                                         to: loan.nextDueDate) ?? loan.nextDueDate
-        return "About \(n) payments left · Ends about "
-            + end.formatted(.dateTime.month(.abbreviated).year())
+        let endDate = end.formatted(.dateTime.month(.abbreviated).year())
+        return String(localized: "About \(n) payments left · Ends about \(endDate)")
     }
 
     private var usedFraction: Double? {
@@ -134,18 +138,18 @@ private struct LoanCard: View {
         case .card:
             let hasLimit = loan.creditLimit > 0
             let used = hasLimit ? "\(Int(loan.balance / loan.creditLimit * 100))%" : "-"
-            return [("Bill", Money.format(loan.balance)),
-                    ("Limit", hasLimit ? Money.format(loan.creditLimit) : "-"),
-                    ("Used", used)]
+            return [(String(localized: "Bill"), Money.format(loan.balance)),
+                    (String(localized: "Limit"), hasLimit ? Money.format(loan.creditLimit) : "-"),
+                    (String(localized: "Used"), used)]
         case .chitty:
             let left = loan.monthsLeft.map { "\($0)" } ?? "-"
-            return [("Still to pay", Money.format(loan.balance)),
-                    ("Monthly", Money.format(loan.emi)),
-                    ("Months left", left)]
+            return [(String(localized: "Still to pay"), Money.format(loan.balance)),
+                    (String(localized: "Monthly"), Money.format(loan.emi)),
+                    (String(localized: "Months left"), left)]
         default:
-            return [("Balance", Money.format(loan.balance)),
-                    ("EMI", Money.format(loan.emi)),
-                    ("Interest", String(format: "%.1f%%", loan.interestRate))]
+            return [(String(localized: "Balance"), Money.format(loan.balance)),
+                    (String(localized: "EMI"), Money.format(loan.emi)),
+                    (String(localized: "Interest"), String(format: "%.1f%%", loan.interestRate))]
         }
     }
 
@@ -162,13 +166,14 @@ private struct LoanCard: View {
                     }
                 }
                 Spacer()
-                Text(loan.isClosed ? "Closed" : "Details")
+                Text(loan.isClosed ? String(localized: "Closed") : String(localized: "Details"))
                     .font(.subheadline.weight(.medium))
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)
-                    .background(Color.dynamic(light: .white, dark: Color.white.opacity(0.12)),
+                    .background(Theme.field,
                                 in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Theme.border))
+                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(Theme.border, lineWidth: 0.75))
             }
 
             HStack(alignment: .top) {
@@ -199,7 +204,8 @@ private struct LoanCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.dynamic(light: Color.white.opacity(0.7), dark: Color.white.opacity(0.05)),
                     in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Theme.border))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
+            .strokeBorder(Theme.border, lineWidth: 0.75))
     }
 
     private func stat(_ title: String, _ value: String) -> some View {
