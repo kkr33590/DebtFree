@@ -6,6 +6,7 @@ struct LoanDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @Bindable var loan: Loan
     @State private var confirmDelete = false
+    @State private var showEdit = false
 
     var body: some View {
         ScrollView {
@@ -16,7 +17,7 @@ struct LoanDetailView: View {
                     Button {
                         loan.markPaid()
                     } label: {
-                        Label("Mark this EMI as paid", systemImage: "checkmark.circle.fill")
+                        Label("Mark this payment as paid", systemImage: "checkmark.circle.fill")
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                             .padding()
@@ -26,7 +27,7 @@ struct LoanDetailView: View {
                     }
                     .sensoryFeedback(.success, trigger: loan.balance)
                 }
-                Button("Delete loan", role: .destructive) { confirmDelete = true }
+                Button("Delete", role: .destructive) { confirmDelete = true }
                     .padding(.top, 8)
             }
             .padding()
@@ -34,7 +35,13 @@ struct LoanDetailView: View {
         .background(Theme.background)
         .navigationTitle(loan.name)
         .navigationBarTitleDisplayMode(.inline)
-        .confirmationDialog("Delete this loan?", isPresented: $confirmDelete, titleVisibility: .visible) {
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Edit") { showEdit = true }
+            }
+        }
+        .sheet(isPresented: $showEdit) { EditLoanView(loan: loan) }
+        .confirmationDialog("Delete this entry?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
                 context.delete(loan)
                 dismiss()
@@ -51,24 +58,33 @@ struct LoanDetailView: View {
                     .background(loan.type.color.gradient,
                                 in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 VStack(alignment: .leading) {
-                    Text(loan.type.title).font(.subheadline).foregroundStyle(Color.secondary)
-                    if !loan.lender.isEmpty { Text(loan.lender).font(.footnote).foregroundStyle(Color.secondary) }
+                    Text(loan.type.title).font(.subheadline).foregroundStyle(Theme.muted)
+                    if !loan.lender.isEmpty {
+                        Text(loan.lender).font(.footnote).foregroundStyle(Theme.muted)
+                    }
                 }
             }
             Text(Money.format(loan.balance))
                 .font(.system(size: 34, weight: .bold, design: .rounded))
             ProgressView(value: loan.paidFraction).tint(Theme.brand)
             Text(loan.isClosed ? "Fully paid. Congratulations!" : "\(Int(loan.paidFraction * 100))% paid off")
-                .font(.footnote).foregroundStyle(Color.secondary)
+                .font(.footnote).foregroundStyle(Theme.muted)
         }
         .cardStyle()
+        .foregroundStyle(Theme.ink)
     }
 
     private var details: some View {
         VStack(spacing: 12) {
-            row("Monthly EMI", Money.format(loan.emi))
-            Divider()
-            row("Interest rate", String(format: "%.2f%% per year", loan.interestRate))
+            row("Monthly payment", Money.format(loan.emi))
+            if loan.type == .card && loan.creditLimit > 0 {
+                Divider()
+                row("Credit limit", Money.format(loan.creditLimit))
+            }
+            if loan.type != .card && loan.type != .chitty {
+                Divider()
+                row("Interest rate", String(format: "%.2f%% per year", loan.interestRate))
+            }
             Divider()
             row("Due day", "\(loan.dueDay) of every month")
             if !loan.isClosed {
@@ -79,11 +95,12 @@ struct LoanDetailView: View {
             row("Original amount", Money.format(loan.principal))
         }
         .cardStyle()
+        .foregroundStyle(Theme.ink)
     }
 
     private func row(_ title: String, _ value: String) -> some View {
         HStack {
-            Text(title).foregroundStyle(Color.secondary)
+            Text(title).foregroundStyle(Theme.muted)
             Spacer()
             Text(value).fontWeight(.medium)
         }
