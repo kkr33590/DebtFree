@@ -116,9 +116,7 @@ struct MainView: View {
         case .calendar:
             CalendarView()
         case .plan:
-            ComingSoonView(title: "Debt-Free Plan",
-                           icon: "chart.line.downtrend.xyaxis",
-                           message: "Your month-by-month plan to become debt-free is coming in the next step.")
+            DebtPlanView()
         case .calculator:
             EMICalculatorView()
         case .loans:
@@ -130,13 +128,9 @@ struct MainView: View {
         case .payLater:
             LoansView(section: .payLater)
         case .lent:
-            ComingSoonView(title: "Lent & Borrowed",
-                           icon: "person.2",
-                           message: "Track money you lent to people or borrowed from them. Coming in the next step.")
+            LentBorrowedView()
         case .backup:
-            ComingSoonView(title: "Backup",
-                           icon: "arrow.down.to.line",
-                           message: "Export and restore your data. Coming in the next step.")
+            BackupView()
         }
     }
 
@@ -183,31 +177,5 @@ private extension View {
                 .background(.ultraThinMaterial, in: shape)
                 .overlay(shape.stroke(Theme.border))
         }
-    }
-}
-
-struct ComingSoonView: View {
-    let title: String
-    let icon: String
-    let message: String
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 14) {
-                Image(systemName: icon)
-                    .font(.system(size: 40))
-                    .foregroundStyle(Theme.brand)
-                Text(title)
-                    .font(.title2.weight(.medium))
-                Text(message)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(Theme.muted)
-            }
-            .frame(maxWidth: .infinity)
-            .cardStyle()
-            .foregroundStyle(Theme.ink)
-            .padding()
-        }
-        .background(Theme.background)
     }
 }
