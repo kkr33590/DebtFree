@@ -4,9 +4,11 @@ struct LoanRowView: View {
     let loan: Loan
 
     private var subtitle: String {
-        if loan.isClosed { return "Closed" }
+        if loan.isClosed { return String(localized: "Closed") }
         let date = loan.nextDueDate.formatted(.dateTime.day().month(.abbreviated))
-        return loan.isOverdue ? "Overdue · \(date)" : "Due \(date)"
+        return loan.isOverdue
+            ? String(localized: "Overdue · \(date)")
+            : String(localized: "Due \(date)")
     }
 
     var body: some View {
@@ -21,16 +23,16 @@ struct LoanRowView: View {
                 Text(loan.name).font(.headline)
                 Text(subtitle)
                     .font(.caption)
-                    .foregroundStyle(loan.isOverdue ? Color.red : Color.secondary)
+                    .foregroundStyle(loan.isOverdue ? Color.red : Theme.muted)
             }
 
             Spacer()
 
             VStack(alignment: .trailing, spacing: 2) {
                 Text(Money.format(loan.emi)).font(.headline)
-                Text("Bal " + Money.format(loan.balance))
+                Text(Money.format(loan.balance))
                     .font(.caption)
-                    .foregroundStyle(Color.secondary)
+                    .foregroundStyle(Theme.muted)
             }
         }
     }
