@@ -1,0 +1,196 @@
+/* App */
+"Debt-Free" = "കടമുക്തം";
+"OK" = "ശരി";
+"Cancel" = "റദ്ദാക്കുക";
+"Save" = "സേവ് ചെയ്യുക";
+"Edit" = "എഡിറ്റ്";
+"Delete" = "ഡിലീറ്റ് ചെയ്യുക";
+"Details" = "വിവരങ്ങൾ";
+"Type" = "തരം";
+"Name" = "പേര്";
+
+/* Loan types */
+"Home loan" = "ഭവന വായ്പ";
+"Vehicle loan" = "വാഹന വായ്പ";
+"Personal loan" = "വ്യക്തിഗത വായ്പ";
+"Education loan" = "വിദ്യാഭ്യാസ വായ്പ";
+"Gold loan" = "സ്വർണ്ണ വായ്പ";
+"Credit card" = "ക്രെഡിറ്റ് കാർഡ്";
+"Chitty / Kuri" = "ചിട്ടി / കുറി";
+"Pay Later" = "പേ ലേറ്റർ";
+"Other" = "മറ്റുള്ളവ";
+
+/* Screens */
+"Dashboard" = "ഡാഷ്ബോർഡ്";
+"Calendar" = "കലണ്ടർ";
+"Debt-Free Plan" = "കടമുക്ത പ്ലാൻ";
+"EMI Calculator" = "EMI കാൽക്കുലേറ്റർ";
+"Loans & EMIs" = "വായ്പ & EMI";
+"Credit Cards" = "ക്രെഡിറ്റ് കാർഡ്";
+"Chitty & Kuri" = "ചിട്ടി & കുറി";
+"Lent & Borrowed" = "കൊടുത്തത് & വാങ്ങിയത്";
+"Backup" = "ബാക്കപ്പ്";
+
+/* Dashboard */
+"No loans yet" = "വായ്പകൾ ഒന്നുമില്ല";
+"Open Loans & EMIs from the bottom bar and tap + Add loan." = "താഴെയുള്ള ബാറിൽ നിന്ന് 'വായ്പ & EMI' തുറന്ന് '+ വായ്പ ചേർക്കുക' അമർത്തുക.";
+"Your money\nat a glance" = "നിങ്ങളുടെ പണം\nഒറ്റ നോട്ടത്തിൽ";
+"Next up · Nothing overdue" = "അടുത്തത് · വൈകിയത് ഒന്നുമില്ല";
+"Next up · %lld overdue" = "അടുത്തത് · %lld എണ്ണം വൈകി";
+"Mark paid" = "അടച്ചു";
+"Due this month" = "ഈ മാസം അടയ്ക്കാനുള്ളത്";
+"Nothing left to pay this month." = "ഈ മാസം ഇനി അടയ്ക്കാൻ ഒന്നുമില്ല.";
+"Total you owe" = "ആകെ കടം";
+"Paid this month" = "ഈ മാസം അടച്ചത്";
+"Debt-free by" = "കടമുക്തമാകുന്നത്";
+"With your current EMIs · %lld months" = "ഇപ്പോഴത്തെ EMI പ്രകാരം · %lld മാസം";
+"Not reachable yet" = "ഇപ്പോൾ സാധ്യമല്ല";
+"Your EMIs do not cover the interest. Open Debt-Free Plan to try an extra amount." = "നിങ്ങളുടെ EMI പലിശയ്ക്ക് തികയുന്നില്ല. അധിക തുക പരീക്ഷിക്കാൻ കടമുക്ത പ്ലാൻ തുറക്കുക.";
+"Where your debt is" = "നിങ്ങളുടെ കടം എവിടെയാണ്";
+"total owed" = "ആകെ";
+"Gold loans" = "സ്വർണ്ണ വായ്പകൾ";
+"Credit cards" = "ക്രെഡിറ്റ് കാർഡുകൾ";
+"Credit card use" = "ക്രെഡിറ്റ് കാർഡ് ഉപയോഗം";
+"Try to keep each card under 30% of its limit." = "ഓരോ കാർഡും പരിധിയുടെ 30%-ൽ താഴെ നിർത്താൻ ശ്രമിക്കുക.";
+"Lent & borrowed" = "കൊടുത്തതും വാങ്ങിയതും";
+"Money between you and friends or family." = "നിങ്ങളും സുഹൃത്തുക്കളും കുടുംബവും തമ്മിലുള്ള പണമിടപാടുകൾ.";
+"Others owe you" = "മറ്റുള്ളവർ നിങ്ങൾക്ക് തരാനുള്ളത്";
+"You owe others" = "നിങ്ങൾ മറ്റുള്ളവർക്ക് കൊടുക്കാനുള്ളത്";
+"Overdue" = "വൈകി";
+
+/* Lists */
+"Home, vehicle, personal, education, gold loans and cooperative bank loans." = "ഭവന, വാഹന, വ്യക്തിഗത, വിദ്യാഭ്യാസ, സ്വർണ്ണ വായ്പകളും സഹകരണ ബാങ്ക് വായ്പകളും.";
+"Limit, current bill and due date for each card." = "ഓരോ കാർഡിന്റെയും പരിധി, നിലവിലെ ബിൽ, അവസാന തീയതി.";
+"KSFE and private chitty or kuri." = "KSFE-യും സ്വകാര്യ ചിട്ടി / കുറിയും.";
+"Amazon Pay Later, Flipkart Pay Later, Simpl, LazyPay and similar." = "ആമസോൺ പേ ലേറ്റർ, ഫ്ലിപ്കാർട്ട് പേ ലേറ്റർ, Simpl, LazyPay തുടങ്ങിയവ.";
+"+ Add loan" = "+ വായ്പ ചേർക്കുക";
+"+ Add card" = "+ കാർഡ് ചേർക്കുക";
+"+ Add chitty" = "+ ചിട്ടി ചേർക്കുക";
+"+ Add due" = "+ ബാധ്യത ചേർക്കുക";
+"Add Loan" = "വായ്പ ചേർക്കുക";
+"Add Card" = "കാർഡ് ചേർക്കുക";
+"Add Chitty" = "ചിട്ടി ചേർക്കുക";
+"Add Pay Later" = "പേ ലേറ്റർ ചേർക്കുക";
+"Your list" = "നിങ്ങളുടെ പട്ടിക";
+"Nothing here yet. Tap the green button to add one." = "ഇവിടെ ഒന്നുമില്ല. ചേർക്കാൻ പച്ച ബട്ടൺ അമർത്തുക.";
+"Closed" = "അടച്ചുതീർത്തു";
+"Bill" = "ബിൽ";
+"Limit" = "പരിധി";
+"Used" = "ഉപയോഗം";
+"Still to pay" = "ഇനി അടയ്ക്കാനുള്ളത്";
+"Monthly" = "പ്രതിമാസം";
+"Months left" = "ബാക്കി മാസം";
+"Balance" = "ബാക്കി തുക";
+"EMI" = "EMI";
+"Interest" = "പലിശ";
+"Due date" = "അവസാന തീയതി";
+"Due on %lld" = "ഓരോ മാസവും %lld-ന്";
+"About %lld payments left · Ends about %@" = "ഏകദേശം %lld തവണ ബാക്കി · തീരുന്നത് ഏകദേശം %@";
+"Overdue · %@" = "വൈകി · %@";
+"Due %@" = "അവസാന തീയതി %@";
+
+/* Detail */
+"Mark this payment as paid" = "ഈ തവണ അടച്ചതായി രേഖപ്പെടുത്തുക";
+"Delete this entry?" = "ഇത് ഡിലീറ്റ് ചെയ്യണോ?";
+"Fully paid. Congratulations!" = "പൂർണ്ണമായും അടച്ചു. അഭിനന്ദനങ്ങൾ!";
+"%lld%% paid off" = "%lld%% അടച്ചുതീർത്തു";
+"Monthly payment" = "പ്രതിമാസ തുക";
+"Credit limit" = "ക്രെഡിറ്റ് പരിധി";
+"Interest rate" = "പലിശ നിരക്ക്";
+"%.2f%% per year" = "വർഷം %.2f%%";
+"Due day" = "അടയ്ക്കേണ്ട ദിവസം";
+"%lld of every month" = "എല്ലാ മാസവും %lld-ാം തീയതി";
+"Next due" = "അടുത്ത തീയതി";
+"Original amount" = "ആദ്യത്തെ തുക";
+
+/* Add / Edit */
+"Name (e.g. Bike loan)" = "പേര് (ഉദാ: ബൈക്ക് ലോൺ)";
+"Bank / lender" = "ബാങ്ക് / കടം തരുന്നയാൾ";
+"Amounts (₹)" = "തുകകൾ (₹)";
+"Current bill" = "നിലവിലെ ബിൽ";
+"Minimum due" = "മിനിമം ഡ്യൂ";
+"Total amount" = "ആകെ തുക";
+"Balance remaining (optional)" = "ബാക്കി തുക (ഓപ്ഷണൽ)";
+"Balance remaining" = "ബാക്കി തുക";
+"Monthly payment (EMI / installment)" = "പ്രതിമാസ തുക (EMI / തവണ)";
+"Interest rate % per year (0 if none)" = "പലിശ നിരക്ക് വർഷത്തിൽ % (ഇല്ലെങ്കിൽ 0)";
+"Interest rate % per year" = "പലിശ നിരക്ക് വർഷത്തിൽ %";
+"Due on day" = "അടയ്ക്കേണ്ട ദിവസം";
+"Days 1 to 28 are supported so the date is valid in every month." = "എല്ലാ മാസത്തിലും ശരിയാകാൻ 1 മുതൽ 28 വരെ ദിവസങ്ങൾ മാത്രം തിരഞ്ഞെടുക്കാം.";
+"Next payment month" = "അടുത്ത തവണയുടെ മാസം";
+"Pick the month of the next payment. The day always follows \"Due on day\"." = "അടുത്ത തവണയുടെ മാസം തിരഞ്ഞെടുക്കുക. ദിവസം എപ്പോഴും \"അടയ്ക്കേണ്ട ദിവസം\" പ്രകാരമായിരിക്കും.";
+
+/* Calendar */
+"No payments on this day." = "ഈ ദിവസം അടവുകളൊന്നുമില്ല.";
+
+/* EMI calculator */
+"EMI\nCalculator" = "EMI\nകാൽക്കുലേറ്റർ";
+"Loan amount (₹)" = "വായ്പാ തുക (₹)";
+"Interest rate (% per year)" = "പലിശ നിരക്ക് (വർഷത്തിൽ %)";
+"Tenure (years)" = "കാലാവധി (വർഷം)";
+"Tenure (months)" = "കാലാവധി (മാസം)";
+"Tenure in" = "കാലാവധി";
+"Years" = "വർഷം";
+"Months" = "മാസം";
+"Monthly EMI" = "പ്രതിമാസ EMI";
+"Principal" = "മുതൽ";
+"Total" = "ആകെ";
+
+/* Debt-free plan */
+"Highest interest" = "ഏറ്റവും ഉയർന്ന പലിശ";
+"Smallest balance" = "ഏറ്റവും ചെറിയ ബാക്കി തുക";
+"Highest interest first (avalanche) saves the most money." = "ഏറ്റവും ഉയർന്ന പലിശയുള്ളത് ആദ്യം (അവലാഞ്ച്) അടച്ചാൽ ഏറ്റവും കൂടുതൽ പണം ലാഭിക്കാം.";
+"Smallest balance first (snowball) clears debts quickly and keeps you motivated." = "ഏറ്റവും ചെറിയ ബാക്കി ആദ്യം (സ്നോബോൾ) അടച്ചാൽ കടങ്ങൾ വേഗം തീരും, ആവേശം നിലനിൽക്കും.";
+"Debt-Free\nPlan" = "കടമുക്ത\nപ്ലാൻ";
+"No debts yet" = "കടങ്ങൾ ഒന്നുമില്ല";
+"Add a loan, card or chitty first. Then your plan appears here." = "ആദ്യം ഒരു വായ്പയോ കാർഡോ ചിട്ടിയോ ചേർക്കുക. അപ്പോൾ നിങ്ങളുടെ പ്ലാൻ ഇവിടെ കാണാം.";
+"Every payment uses the EMI or minimum due you entered. Credit cards are counted at their minimum due, so paying a card in full clears it sooner." = "ഓരോ തവണയും നിങ്ങൾ നൽകിയ EMI അല്ലെങ്കിൽ മിനിമം ഡ്യൂ ആണ് കണക്കാക്കുന്നത്. ക്രെഡിറ്റ് കാർഡ് മിനിമം ഡ്യൂ മാത്രമായി കണക്കാക്കുന്നു, അതുകൊണ്ട് മുഴുവൻ ബിൽ അടച്ചാൽ വേഗം തീരും.";
+"Extra you can pay each month (₹)" = "ഓരോ മാസവും അധികമായി അടയ്ക്കാവുന്ന തുക (₹)";
+"Which debt first?" = "ഏത് കടം ആദ്യം?";
+"Strategy" = "രീതി";
+"%lld months from now" = "ഇപ്പോൾ മുതൽ %lld മാസം";
+"Your payments do not cover the interest. Add an extra amount or raise an EMI." = "നിങ്ങളുടെ തവണകൾ പലിശയ്ക്ക് തികയുന്നില്ല. അധിക തുക ചേർക്കുകയോ EMI കൂട്ടുകയോ ചെയ്യുക.";
+"Extra each month" = "ഓരോ മാസത്തെ അധിക തുക";
+"Total interest" = "ആകെ പലിശ";
+"Interest saved with the extra" = "അധിക തുക കൊണ്ട് ലാഭിച്ച പലിശ";
+"Debt-free sooner by" = "കടമുക്തം വേഗത്തിലാകുന്നത്";
+"%lld months" = "%lld മാസം";
+"Your road to debt-free" = "കടമുക്തിയിലേക്കുള്ള വഴി";
+"How your total debt comes down month by month." = "ആകെ കടം മാസംതോറും എങ്ങനെ കുറയുന്നു.";
+"Months from now" = "ഇപ്പോൾ മുതലുള്ള മാസങ്ങൾ";
+"With your plan" = "നിങ്ങളുടെ പ്ലാൻ പ്രകാരം";
+"Without extra payment" = "അധിക തുക ഇല്ലാതെ";
+
+/* Lent & borrowed */
+"People" = "ആളുകൾ";
+"+ Add entry" = "+ ചേർക്കുക";
+"Settled" = "തീർപ്പാക്കിയവ";
+"Collect from %@" = "%@-ൽ നിന്ന് വാങ്ങാനുള്ളത്";
+"Pay to %@" = "%@-ന് കൊടുക്കാനുള്ളത്";
+"I lent" = "ഞാൻ കൊടുത്തു";
+"I borrowed" = "ഞാൻ വാങ്ങി";
+"Undo" = "തിരിച്ചാക്കുക";
+"Mark settled" = "തീർപ്പാക്കി";
+"Who owes you?" = "ആരാണ് നിങ്ങൾക്ക് തരാനുള്ളത്?";
+"Who did you borrow from?" = "ആരിൽ നിന്നാണ് വാങ്ങിയത്?";
+"Amount (₹)" = "തുക (₹)";
+"Note (optional)" = "കുറിപ്പ് (ഓപ്ഷണൽ)";
+"Set a due date" = "അവസാന തീയതി നൽകുക";
+"Due on" = "അവസാന തീയതി";
+"Add Entry" = "എൻട്രി ചേർക്കുക";
+
+/* Backup */
+"Save a copy of everything in this app, or restore it later." = "ഈ ആപ്പിലെ എല്ലാത്തിന്റെയും ഒരു കോപ്പി സൂക്ഷിക്കുക, പിന്നീട് തിരികെ എടുക്കുക.";
+"%lld loans, cards and chitties · %lld lent/borrowed entries" = "%lld വായ്പ/കാർഡ്/ചിട്ടി · %lld കൊടുക്കൽ വാങ്ങൽ എൻട്രികൾ";
+"Export backup" = "ബാക്കപ്പ് എക്സ്പോർട്ട് ചെയ്യുക";
+"Restore from backup" = "ബാക്കപ്പിൽ നിന്ന് തിരികെ എടുക്കുക";
+"Good to know" = "അറിയേണ്ടത്";
+"• Save the file in Files or iCloud Drive." = "• ഫയൽ Files-ലോ iCloud Drive-ലോ സൂക്ഷിക്കുക.";
+"• Make a backup before you install a new version of the app. Reinstalling a sideloaded app can erase its data." = "• ആപ്പിന്റെ പുതിയ വേർഷൻ ഇൻസ്റ്റാൾ ചെയ്യുന്നതിന് മുമ്പ് ബാക്കപ്പ് എടുക്കുക. വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്താൽ ഡാറ്റ പോകാം.";
+"• The file holds your money details, so share it only with people you trust." = "• ഫയലിൽ നിങ്ങളുടെ പണവിവരങ്ങൾ ഉള്ളതിനാൽ വിശ്വസിക്കുന്നവരുമായി മാത്രം പങ്കുവെക്കുക.";
+"Replace all current data with this backup?" = "നിലവിലുള്ള എല്ലാ ഡാറ്റയും ഈ ബാക്കപ്പ് കൊണ്ട് മാറ്റണോ?";
+"Replace data" = "ഡാറ്റ മാറ്റുക";
+
+/* Notifications */
+"EMI due today" = "ഇന്ന് EMI അടയ്ക്കണം";
+"EMI due tomorrow" = "നാളെ EMI അടയ്ക്കണം";
