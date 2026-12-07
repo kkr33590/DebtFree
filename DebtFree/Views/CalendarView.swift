@@ -13,7 +13,7 @@ struct CalendarView: View {
         cal.date(from: cal.dateComponents([.year, .month], from: date)) ?? date
     }
 
-    /// The due date of a loan inside the month of `date` (nil if the loan is not due yet that month).
+    /// The due date of a loan inside the month of `date` (nil if it is not due yet that month).
     private func dueDate(_ loan: Loan, inMonthOf date: Date) -> Date? {
         let target = monthStart(date)
         guard target >= monthStart(loan.nextDueDate) else { return nil }
@@ -22,11 +22,14 @@ struct CalendarView: View {
         return cal.date(from: comps)
     }
 
-    private func dues(on day: Date) -> [Loan] {
-        loans.filter { loan in
-            guard let due = dueDate(loan, inMonthOf: day) else { return false }
-            return cal.isDate(due, inSameDayAs: day)
+    /// Dues of the shown month, grouped by day number. Calculated once per refresh.
+    private var dueMap: [Int: [Loan]] {
+        var map: [Int: [Loan]] = [:]
+        for loan in loans {
+            guard let due = dueDate(loan, inMonthOf: month) else { continue }
+            map[cal.component(.day, from: due), default: []].append(loan)
         }
+        return map
     }
 
     private var days: [Date?] {
@@ -48,27 +51,38 @@ struct CalendarView: View {
     }
 
     var body: some View {
+        let map = dueMap
+        let days = self.days
+        let selectedItems = map[cal.component(.day, from: selected)] ?? []
+
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Calendar")
+                        .font(.system(size: 34, weight: .light, design: .rounded))
+                        .foregroundStyle(Theme.ink)
+
                     VStack(spacing: 12) {
                         header
                         weekdayRow
-                        grid
+                        grid(days: days, map: map)
                     }
                     .cardStyle()
+                    .foregroundStyle(Theme.ink)
 
                     VStack(alignment: .leading, spacing: 10) {
                         Text(selected.formatted(date: .complete, time: .omitted))
                             .font(.headline)
-                        let items = dues(on: selected)
-                        if items.isEmpty {
+                            .foregroundStyle(Theme.ink)
+                        if selectedItems.isEmpty {
                             Text("No payments on this day.")
-                                .foregroundStyle(Color.secondary)
+                                .foregroundStyle(Theme.muted)
                                 .cardStyle()
                         } else {
-                            ForEach(items) { loan in
-                                LoanRowView(loan: loan).cardStyle()
+                            ForEach(selectedItems) { loan in
+                                LoanRowView(loan: loan)
+                                    .cardStyle()
+                                    .foregroundStyle(Theme.ink)
                             }
                         }
                     }
@@ -76,17 +90,32 @@ struct CalendarView: View {
                 .padding()
             }
             .background(Theme.background)
-            .navigationTitle("Calendar")
+            .toolbar(.hidden, for: .navigationBar)
         }
     }
 
     private var header: some View {
         HStack {
-            Button { changeMonth(-1) } label: { Image(systemName: "chevron.left") }
+            Button { changeMonth(-1) } label: {
+                Image(systemName: "chevron.left")
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
             Spacer()
-            Text(month.formatted(.dateTime.month(.wide).year())).font(.headline)
+            Text(month.formatted(.dateTime.month(.wide).year()))
+                .font(.headline)
             Spacer()
-            Button { changeMonth(1) } label: { Image(systemName: "chevron.right") }
+            Button { changeMonth(1) } label: {
+                Image(systemName: "chevron.right")
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+        }
+        .foregroundStyle(Theme.brand)
+        .overlay {
+            Text(month.formatted(.dateTime.month(.wide).year()))
+                .font(.headline)
+                .foregroundStyle(Theme.ink)
         }
     }
 
@@ -95,17 +124,17 @@ struct CalendarView: View {
             ForEach(Array(weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
                 Text(symbol)
                     .font(.caption.bold())
-                    .foregroundStyle(Color.secondary)
+                    .foregroundStyle(Theme.muted)
                     .frame(maxWidth: .infinity)
             }
         }
     }
 
-    private var grid: some View {
+    private func grid(days: [Date?], map: [Int: [Loan]]) -> some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 8) {
             ForEach(Array(days.enumerated()), id: \.offset) { _, day in
                 if let day {
-                    dayCell(day)
+                    dayCell(day, hasDue: map[cal.component(.day, from: day)] != nil)
                 } else {
                     Color.clear.frame(height: 40)
                 }
@@ -113,17 +142,16 @@ struct CalendarView: View {
         }
     }
 
-    private func dayCell(_ day: Date) -> some View {
+    private func dayCell(_ day: Date, hasDue: Bool) -> some View {
         let isSelected = cal.isDate(day, inSameDayAs: selected)
         let isToday = cal.isDateInToday(day)
-        let hasDue = !dues(on: day).isEmpty
         return Button {
             selected = day
         } label: {
             VStack(spacing: 3) {
                 Text("\(cal.component(.day, from: day))")
                     .font(.subheadline.weight(isToday ? .bold : .regular))
-                    .foregroundStyle(isSelected ? Color.white : Color.primary)
+                    .foregroundStyle(isSelected ? Color.white : Theme.ink)
                 Circle()
                     .fill(hasDue ? (isSelected ? Color.white : Theme.brand) : Color.clear)
                     .frame(width: 6, height: 6)
@@ -132,6 +160,7 @@ struct CalendarView: View {
             .frame(height: 40)
             .background(isSelected ? Theme.brand : Color.clear,
                         in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
