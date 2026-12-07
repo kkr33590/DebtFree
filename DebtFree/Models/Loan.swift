@@ -9,15 +9,15 @@ enum LoanType: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .home: return "Home loan"
-        case .vehicle: return "Vehicle loan"
-        case .personal: return "Personal loan"
-        case .education: return "Education loan"
-        case .gold: return "Gold loan"
-        case .card: return "Credit card"
-        case .chitty: return "Chitty / Kuri"
-        case .payLater: return "Pay Later"
-        case .other: return "Other"
+        case .home: return String(localized: "Home loan")
+        case .vehicle: return String(localized: "Vehicle loan")
+        case .personal: return String(localized: "Personal loan")
+        case .education: return String(localized: "Education loan")
+        case .gold: return String(localized: "Gold loan")
+        case .card: return String(localized: "Credit card")
+        case .chitty: return String(localized: "Chitty / Kuri")
+        case .payLater: return String(localized: "Pay Later")
+        case .other: return String(localized: "Other")
         }
     }
 
