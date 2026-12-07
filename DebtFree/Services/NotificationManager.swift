@@ -16,11 +16,11 @@ enum NotificationManager {
         for loan in loans where !loan.isClosed {
             let amount = Money.format(loan.emi)
             schedule(center, id: "\(loan.id)-today",
-                     title: "EMI due today",
+                     title: String(localized: "EMI due today"),
                      body: "\(loan.name): \(amount)",
                      dueDate: loan.nextDueDate, daysBefore: 0)
             schedule(center, id: "\(loan.id)-tomorrow",
-                     title: "EMI due tomorrow",
+                     title: String(localized: "EMI due tomorrow"),
                      body: "\(loan.name): \(amount)",
                      dueDate: loan.nextDueDate, daysBefore: 1)
         }
