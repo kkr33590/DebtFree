@@ -18,7 +18,7 @@ struct LoanDetailView: View {
                         loan.markPaid()
                     } label: {
                         Label("Mark this payment as paid", systemImage: "checkmark.circle.fill")
-                            .font(.headline)
+                            .font(.app(.headline))
                             .frame(maxWidth: .infinity)
                             .padding()
                             .background(Theme.gradient,
@@ -58,14 +58,14 @@ struct LoanDetailView: View {
                     .background(loan.type.color.gradient,
                                 in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 VStack(alignment: .leading) {
-                    Text(loan.type.title).font(.subheadline).foregroundStyle(Theme.muted)
+                    Text(loan.type.title).font(.app(.subheadline)).foregroundStyle(Theme.muted)
                     if !loan.lender.isEmpty {
-                        Text(loan.lender).font(.footnote).foregroundStyle(Theme.muted)
+                        Text(loan.lender).font(.app(.footnote)).foregroundStyle(Theme.muted)
                     }
                 }
             }
             Text(Money.format(loan.balance))
-                .font(.system(size: 34, weight: .bold, design: .rounded))
+                .font(.appSize(34, .bold, rounded: true))
             ProgressView(value: loan.paidFraction).tint(Theme.brand)
             Group {
                 if loan.isClosed {
@@ -74,7 +74,7 @@ struct LoanDetailView: View {
                     Text("\(Int(loan.paidFraction * 100))% paid off")
                 }
             }
-            .font(.footnote)
+            .font(.app(.footnote))
             .foregroundStyle(Theme.muted)
         }
         .cardStyle()
@@ -110,7 +110,7 @@ struct LoanDetailView: View {
         HStack {
             Text(title).foregroundStyle(Theme.muted)
             Spacer()
-            Text(value).fontWeight(.medium)
+            Text(value).font(.app(.body, .medium))
         }
     }
 }
