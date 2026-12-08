@@ -59,7 +59,7 @@ struct CalendarView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Calendar")
-                        .font(.system(size: 34, weight: .light, design: .rounded))
+                        .font(.appSize(34, .light, rounded: true))
                         .foregroundStyle(Theme.ink)
 
                     VStack(spacing: 12) {
@@ -72,7 +72,7 @@ struct CalendarView: View {
 
                     VStack(alignment: .leading, spacing: 10) {
                         Text(selected.formatted(date: .complete, time: .omitted))
-                            .font(.headline)
+                            .font(.app(.headline))
                             .foregroundStyle(Theme.ink)
                         if selectedItems.isEmpty {
                             Text("No payments on this day.")
@@ -98,24 +98,21 @@ struct CalendarView: View {
         HStack {
             Button { changeMonth(-1) } label: {
                 Image(systemName: "chevron.left")
+                    .foregroundStyle(Theme.brand)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             Spacer()
             Text(month.formatted(.dateTime.month(.wide).year()))
-                .font(.headline)
+                .font(.app(.headline))
+                .foregroundStyle(Theme.ink)
             Spacer()
             Button { changeMonth(1) } label: {
                 Image(systemName: "chevron.right")
+                    .foregroundStyle(Theme.brand)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
-        }
-        .foregroundStyle(Theme.brand)
-        .overlay {
-            Text(month.formatted(.dateTime.month(.wide).year()))
-                .font(.headline)
-                .foregroundStyle(Theme.ink)
         }
     }
 
@@ -123,7 +120,7 @@ struct CalendarView: View {
         HStack {
             ForEach(Array(weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
                 Text(symbol)
-                    .font(.caption.bold())
+                    .font(.app(.caption, .bold))
                     .foregroundStyle(Theme.muted)
                     .frame(maxWidth: .infinity)
             }
@@ -145,12 +142,13 @@ struct CalendarView: View {
     private func dayCell(_ day: Date, hasDue: Bool) -> some View {
         let isSelected = cal.isDate(day, inSameDayAs: selected)
         let isToday = cal.isDateInToday(day)
+        let weight: Font.Weight = isToday ? Font.Weight.bold : Font.Weight.regular
         return Button {
             selected = day
         } label: {
             VStack(spacing: 3) {
                 Text("\(cal.component(.day, from: day))")
-                    .font(.subheadline.weight(isToday ? .bold : .regular))
+                    .font(.app(.subheadline, weight))
                     .foregroundStyle(isSelected ? Color.white : Theme.ink)
                 Circle()
                     .fill(hasDue ? (isSelected ? Color.white : Theme.brand) : Color.clear)
