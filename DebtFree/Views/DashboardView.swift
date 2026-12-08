@@ -68,7 +68,7 @@ struct DashboardView: View {
                 } else {
                     VStack(alignment: .leading, spacing: 22) {
                         Text("Your money\nat a glance")
-                            .font(.system(size: 34, weight: .light, design: .rounded))
+                            .font(.appSize(34, .light, rounded: true))
                             .foregroundStyle(Theme.ink)
                         if let next = loans.first { nextUpCard(next) }
                         dueSection
@@ -99,23 +99,23 @@ struct DashboardView: View {
                     Text("Next up · Nothing overdue")
                 }
             }
-            .font(.subheadline)
+            .font(.app(.subheadline))
             .foregroundStyle(.white.opacity(0.8))
             HStack(alignment: .firstTextBaseline) {
                 Text(loan.name)
                 Spacer()
                 Text(Money.format(loan.emi))
             }
-            .font(.title2.weight(.medium))
+            .font(.app(.title2, .medium))
             .foregroundStyle(.white)
             Text(loan.nextDueDate.formatted(.dateTime.day().month(.abbreviated)))
-                .font(.subheadline)
+                .font(.app(.subheadline))
                 .foregroundStyle(.white.opacity(0.8))
             Button {
                 withAnimation { loan.markPaid() }
             } label: {
                 Text("Mark paid")
-                    .font(.headline)
+                    .font(.app(.headline))
                     .foregroundStyle(Theme.brand)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -133,10 +133,10 @@ struct DashboardView: View {
     private var dueSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Due this month").font(.title3.weight(.medium))
+                Text("Due this month").font(.app(.title3, .medium))
                 Spacer()
                 Text(Date().formatted(.dateTime.month(.wide).year()))
-                    .font(.subheadline)
+                    .font(.app(.subheadline))
                     .foregroundStyle(Theme.muted)
             }
             segments
@@ -171,9 +171,9 @@ struct DashboardView: View {
 
     private var totalCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Total you owe").font(.subheadline).foregroundStyle(Theme.muted)
+            Text("Total you owe").font(.app(.subheadline)).foregroundStyle(Theme.muted)
             Text(Money.format(totalDebt))
-                .font(.system(size: 38, weight: .semibold, design: .rounded))
+                .font(.appSize(38, .semibold, rounded: true))
             HStack(spacing: 12) {
                 tile("Due this month", Money.format(dueThisMonth.reduce(0) { $0 + $1.emi }))
                 tile("Paid this month", "\(paidThisMonth)/\(paidThisMonth + dueThisMonth.count)")
@@ -185,8 +185,8 @@ struct DashboardView: View {
 
     private func tile(_ title: LocalizedStringKey, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.subheadline).foregroundStyle(Theme.muted)
-            Text(value).font(.title3.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(title).font(.app(.subheadline)).foregroundStyle(Theme.muted)
+            Text(value).font(.app(.title3, .medium)).lineLimit(1).minimumScaleFactor(0.7)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -205,20 +205,20 @@ struct DashboardView: View {
                                     dark: Theme.gold)
 
         return VStack(alignment: .leading, spacing: 6) {
-            Text("Debt-free by").font(.subheadline).foregroundStyle(Theme.muted)
+            Text("Debt-free by").font(.app(.subheadline)).foregroundStyle(Theme.muted)
             if plan.finished {
                 Text(date.formatted(.dateTime.month(.abbreviated).year()))
-                    .font(.system(size: 30, weight: .semibold, design: .rounded))
+                    .font(.appSize(30, .semibold, rounded: true))
                     .foregroundStyle(goldInk)
                 Text("With your current EMIs · \(plan.months) months")
-                    .font(.footnote)
+                    .font(.app(.footnote))
                     .foregroundStyle(Theme.muted)
             } else {
                 Text("Not reachable yet")
-                    .font(.system(size: 26, weight: .semibold, design: .rounded))
+                    .font(.appSize(26, .semibold, rounded: true))
                     .foregroundStyle(goldInk)
                 Text("Your EMIs do not cover the interest. Open Debt-Free Plan to try an extra amount.")
-                    .font(.footnote)
+                    .font(.app(.footnote))
                     .foregroundStyle(Theme.muted)
             }
         }
@@ -230,7 +230,7 @@ struct DashboardView: View {
 
     private var debtSplit: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Where your debt is").font(.title3.weight(.medium))
+            Text("Where your debt is").font(.app(.title3, .medium))
             HStack(spacing: 16) {
                 Chart(groups) { g in
                     SectorMark(angle: .value("Owed", g.amount),
@@ -241,17 +241,17 @@ struct DashboardView: View {
                 .frame(width: 120, height: 120)
                 .overlay {
                     VStack(spacing: 0) {
-                        Text(Money.compact(totalDebt)).font(.headline)
-                        Text("total owed").font(.system(size: 9)).foregroundStyle(Theme.muted)
+                        Text(Money.compact(totalDebt)).font(.app(.headline))
+                        Text("total owed").font(.appSize(9)).foregroundStyle(Theme.muted)
                     }
                 }
                 VStack(spacing: 10) {
                     ForEach(groups) { g in
                         HStack(spacing: 8) {
                             Circle().fill(g.color).frame(width: 12, height: 12)
-                            Text(g.title).font(.subheadline).lineLimit(2)
+                            Text(g.title).font(.app(.subheadline)).lineLimit(2)
                             Spacer(minLength: 4)
-                            Text(Money.format(g.amount)).font(.subheadline.weight(.medium))
+                            Text(Money.format(g.amount)).font(.app(.subheadline, .medium))
                         }
                     }
                 }
@@ -265,9 +265,9 @@ struct DashboardView: View {
 
     private var cardUse: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Credit card use").font(.title3.weight(.medium))
+            Text("Credit card use").font(.app(.title3, .medium))
             Text("Try to keep each card under 30% of its limit.")
-                .font(.subheadline)
+                .font(.app(.subheadline))
                 .foregroundStyle(Theme.muted)
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 18) {
                 ForEach(cardsWithLimit) { loan in
@@ -286,15 +286,15 @@ struct DashboardView: View {
         let iOwe = openEntries.filter { !$0.isLent }.reduce(0) { $0 + $1.amount }
 
         return VStack(alignment: .leading, spacing: 12) {
-            Text("Lent & borrowed").font(.title3.weight(.medium))
+            Text("Lent & borrowed").font(.app(.title3, .medium))
             Text("Money between you and friends or family.")
-                .font(.subheadline)
+                .font(.app(.subheadline))
                 .foregroundStyle(Theme.muted)
             HStack {
                 Text("Others owe you").foregroundStyle(Theme.muted)
                 Spacer()
                 Text(Money.format(owedToMe))
-                    .font(.title3.weight(.semibold))
+                    .font(.app(.title3, .semibold))
                     .foregroundStyle(Theme.brand)
             }
             Divider()
@@ -302,7 +302,7 @@ struct DashboardView: View {
                 Text("You owe others").foregroundStyle(Theme.muted)
                 Spacer()
                 Text(Money.format(iOwe))
-                    .font(.title3.weight(.semibold))
+                    .font(.app(.title3, .semibold))
                     .foregroundStyle(Color.red)
             }
         }
@@ -340,14 +340,14 @@ private struct CardGauge: View {
             .clipped()
             .overlay(alignment: .bottom) {
                 Text("\(Int(used * 100))%")
-                    .font(.title3.weight(.semibold))
+                    .font(.app(.title3, .semibold))
             }
 
             Text(loan.name)
-                .font(.subheadline.weight(.medium))
+                .font(.app(.subheadline, .medium))
                 .lineLimit(1)
             Text("\(Money.compact(loan.balance)) / \(Money.compact(loan.creditLimit))")
-                .font(.caption)
+                .font(.app(.caption))
                 .foregroundStyle(Theme.muted)
         }
         .frame(maxWidth: .infinity)
@@ -361,22 +361,22 @@ private struct DueRow: View {
         HStack(spacing: 12) {
             VStack(spacing: 0) {
                 Text(loan.nextDueDate.formatted(.dateTime.day()))
-                    .font(.title3.weight(.medium))
+                    .font(.app(.title3, .medium))
                 Text(loan.nextDueDate.formatted(.dateTime.month(.abbreviated)))
-                    .font(.caption)
+                    .font(.app(.caption))
                     .foregroundStyle(Theme.muted)
             }
             .frame(width: 40)
 
             VStack(alignment: .leading, spacing: 6) {
-                Text(loan.name).font(.headline.weight(.regular)).lineLimit(1)
+                Text(loan.name).font(.app(.headline, .regular)).lineLimit(1)
                 Chip(text: loan.isOverdue ? String(localized: "Overdue") : loan.type.title,
                      color: loan.isOverdue ? Color.red : Theme.brand)
             }
 
             Spacer(minLength: 4)
 
-            Text(Money.format(loan.emi)).font(.subheadline.weight(.medium))
+            Text(Money.format(loan.emi)).font(.app(.subheadline, .medium))
 
             Button("Mark paid") { loan.markPaid() }
                 .buttonStyle(SoftButtonStyle())
