@@ -57,12 +57,12 @@ struct CalendarView: View {
 
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 10) {
                     Text("Calendar")
-                        .font(.appSize(34, .light, rounded: true))
+                        .font(.appSize(26, .light, rounded: true))
                         .foregroundStyle(Theme.ink)
 
-                    VStack(spacing: 12) {
+                    VStack(spacing: 6) {
                         header
                         weekdayRow
                         grid(days: days, map: map)
@@ -70,12 +70,13 @@ struct CalendarView: View {
                     .cardStyle()
                     .foregroundStyle(Theme.ink)
 
-                    VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 8) {
                         Text(selected.formatted(date: .complete, time: .omitted))
                             .font(.app(.headline))
                             .foregroundStyle(Theme.ink)
                         if selectedItems.isEmpty {
                             Text("No payments on this day.")
+                                .font(.app(.footnote))
                                 .foregroundStyle(Theme.muted)
                                 .cardStyle()
                         } else {
@@ -87,7 +88,9 @@ struct CalendarView: View {
                         }
                     }
                 }
-                .padding()
+                .padding(.horizontal, 14)
+                .padding(.top, 4)
+                .padding(.bottom, 16)
             }
             .background(Theme.background)
             .toolbar(.hidden, for: .navigationBar)
@@ -98,8 +101,9 @@ struct CalendarView: View {
         HStack {
             Button { changeMonth(-1) } label: {
                 Image(systemName: "chevron.left")
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Theme.brand)
-                    .frame(width: 44, height: 44)
+                    .frame(width: 36, height: 32)
                     .contentShape(Rectangle())
             }
             Spacer()
@@ -109,8 +113,9 @@ struct CalendarView: View {
             Spacer()
             Button { changeMonth(1) } label: {
                 Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Theme.brand)
-                    .frame(width: 44, height: 44)
+                    .frame(width: 36, height: 32)
                     .contentShape(Rectangle())
             }
         }
@@ -128,12 +133,12 @@ struct CalendarView: View {
     }
 
     private func grid(days: [Date?], map: [Int: [Loan]]) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 8) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 3) {
             ForEach(Array(days.enumerated()), id: \.offset) { _, day in
                 if let day {
                     dayCell(day, hasDue: map[cal.component(.day, from: day)] != nil)
                 } else {
-                    Color.clear.frame(height: 40)
+                    Color.clear.frame(height: 32)
                 }
             }
         }
@@ -146,18 +151,18 @@ struct CalendarView: View {
         return Button {
             selected = day
         } label: {
-            VStack(spacing: 3) {
+            VStack(spacing: 2) {
                 Text("\(cal.component(.day, from: day))")
                     .font(.app(.subheadline, weight))
                     .foregroundStyle(isSelected ? Color.white : Theme.ink)
                 Circle()
                     .fill(hasDue ? (isSelected ? Color.white : Theme.brand) : Color.clear)
-                    .frame(width: 6, height: 6)
+                    .frame(width: 4, height: 4)
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 40)
+            .frame(height: 32)
             .background(isSelected ? Theme.brand : Color.clear,
-                        in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
