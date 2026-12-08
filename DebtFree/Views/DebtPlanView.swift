@@ -105,6 +105,7 @@ struct DebtPlanView: View {
 
     @State private var extra = "3000"
     @State private var strategy: PlanStrategy = .avalanche
+    @FocusState private var extraFocused: Bool
 
     private var items: [DebtPlanner.Item] {
         loans.map { DebtPlanner.Item(balance: $0.balance, rate: $0.interestRate, emi: $0.emi) }
@@ -149,18 +150,19 @@ struct DebtPlanView: View {
     // MARK: Settings
 
     private var settings: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        let fieldShape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Extra you can pay each month (₹)")
                     .font(.app(.subheadline))
                     .foregroundStyle(Theme.muted)
                 TextField("0", text: $extra)
                     .keyboardType(.decimalPad)
+                    .focused($extraFocused)
                     .padding(12)
-                    .background(Theme.field,
-                                in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(Theme.border, lineWidth: 0.75))
+                    .background(Theme.field, in: fieldShape)
+                    .overlay(fieldShape.strokeBorder(Theme.border, lineWidth: 0.75))
+                    .borderBeam(fieldShape, active: extraFocused)
             }
 
             Text("Which debt first?")
@@ -189,7 +191,8 @@ struct DebtPlanView: View {
     }
 
     private func resultCard(_ plan: PlanResult) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+        return VStack(alignment: .leading, spacing: 8) {
             Text("Debt-free by")
                 .font(.app(.subheadline))
                 .foregroundStyle(.white.opacity(0.8))
@@ -211,7 +214,8 @@ struct DebtPlanView: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.gradient, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .background(Theme.gradient, in: shape)
+        .borderBeam(shape)
     }
 
     private func statsCard(plan: PlanResult, base: PlanResult) -> some View {
