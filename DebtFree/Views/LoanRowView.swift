@@ -12,14 +12,15 @@ struct LoanRowView: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             Image(systemName: loan.type.icon)
+                .font(.system(size: 14))
                 .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
+                .frame(width: 32, height: 32)
                 .background(loan.type.color.gradient,
-                            in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            in: RoundedRectangle(cornerRadius: 9, style: .continuous))
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 1) {
                 Text(loan.name).font(.app(.headline))
                 Text(subtitle)
                     .font(.app(.caption))
@@ -28,7 +29,7 @@ struct LoanRowView: View {
 
             Spacer()
 
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: 1) {
                 Text(Money.format(loan.emi)).font(.app(.headline))
                 Text(Money.format(loan.balance))
                     .font(.app(.caption))
