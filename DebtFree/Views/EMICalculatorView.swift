@@ -1,10 +1,13 @@
 import SwiftUI
 
 struct EMICalculatorView: View {
+    private enum Field: Hashable { case amount, rate, tenure }
+
     @State private var amount = "1000000"
     @State private var rate = "9"
     @State private var tenure = "10"
     @State private var inYears = true
+    @FocusState private var focus: Field?
 
     private var principal: Double { Double(amount) ?? 0 }
 
@@ -48,9 +51,9 @@ struct EMICalculatorView: View {
 
     private var inputs: some View {
         VStack(alignment: .leading, spacing: 14) {
-            field("Loan amount (₹)", text: $amount)
-            field("Interest rate (% per year)", text: $rate)
-            field(inYears ? "Tenure (years)" : "Tenure (months)", text: $tenure)
+            field("Loan amount (₹)", text: $amount, id: .amount)
+            field("Interest rate (% per year)", text: $rate, id: .rate)
+            field(inYears ? "Tenure (years)" : "Tenure (months)", text: $tenure, id: .tenure)
             Picker("Tenure in", selection: $inYears) {
                 Text("Years").tag(true)
                 Text("Months").tag(false)
@@ -61,21 +64,23 @@ struct EMICalculatorView: View {
         .foregroundStyle(Theme.ink)
     }
 
-    private func field(_ title: LocalizedStringKey, text: Binding<String>) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+    private func field(_ title: LocalizedStringKey, text: Binding<String>, id: Field) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.app(.subheadline)).foregroundStyle(Theme.muted)
             TextField("0", text: text)
                 .keyboardType(.decimalPad)
+                .focused($focus, equals: id)
                 .padding(12)
-                .background(Theme.field,
-                            in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(Theme.border, lineWidth: 0.75))
+                .background(Theme.field, in: shape)
+                .overlay(shape.strokeBorder(Theme.border, lineWidth: 0.75))
+                .borderBeam(shape, active: focus == id)
         }
     }
 
     private var result: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+        return VStack(alignment: .leading, spacing: 14) {
             Text("Monthly EMI")
                 .font(.app(.subheadline))
                 .foregroundStyle(.white.opacity(0.8))
@@ -100,7 +105,8 @@ struct EMICalculatorView: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.gradient, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .background(Theme.gradient, in: shape)
+        .borderBeam(shape)
     }
 
     private func summary(_ title: LocalizedStringKey, _ value: String) -> some View {
