@@ -33,7 +33,7 @@ struct EMICalculatorView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Text("EMI\nCalculator")
-                    .font(.system(size: 34, weight: .light, design: .rounded))
+                    .font(.appSize(34, .light, rounded: true))
                     .foregroundStyle(Theme.ink)
                 inputs
                 result
@@ -63,7 +63,7 @@ struct EMICalculatorView: View {
 
     private func field(_ title: LocalizedStringKey, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.subheadline).foregroundStyle(Theme.muted)
+            Text(title).font(.app(.subheadline)).foregroundStyle(Theme.muted)
             TextField("0", text: text)
                 .keyboardType(.decimalPad)
                 .padding(12)
@@ -77,10 +77,10 @@ struct EMICalculatorView: View {
     private var result: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Monthly EMI")
-                .font(.subheadline)
+                .font(.app(.subheadline))
                 .foregroundStyle(.white.opacity(0.8))
             Text(Money.format(emi))
-                .font(.system(size: 38, weight: .semibold, design: .rounded))
+                .font(.appSize(38, .semibold, rounded: true))
                 .foregroundStyle(.white)
 
             GeometryReader { geo in
@@ -105,9 +105,9 @@ struct EMICalculatorView: View {
 
     private func summary(_ title: LocalizedStringKey, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.caption).foregroundStyle(.white.opacity(0.75))
+            Text(title).font(.app(.caption)).foregroundStyle(.white.opacity(0.75))
             Text(value)
-                .font(.subheadline.weight(.semibold))
+                .font(.app(.subheadline, .semibold))
                 .foregroundStyle(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
