@@ -20,18 +20,18 @@ struct LoanRowView: View {
                             in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(loan.name).font(.headline)
+                Text(loan.name).font(.app(.headline))
                 Text(subtitle)
-                    .font(.caption)
+                    .font(.app(.caption))
                     .foregroundStyle(loan.isOverdue ? Color.red : Theme.muted)
             }
 
             Spacer()
 
             VStack(alignment: .trailing, spacing: 2) {
-                Text(Money.format(loan.emi)).font(.headline)
+                Text(Money.format(loan.emi)).font(.app(.headline))
                 Text(Money.format(loan.balance))
-                    .font(.caption)
+                    .font(.app(.caption))
                     .foregroundStyle(Theme.muted)
             }
         }
