@@ -47,6 +47,9 @@ struct BeamBorder<S: InsettableShape>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.isScreenActive) private var screenActive
 
+    /// The on/off switch from Settings.
+    @AppStorage("borderBeamEnabled") private var beamEnabled = true
+
     init(shape: S, active: Bool, colors: [Color], lineWidth: CGFloat, duration: Double) {
         self.shape = shape
         self.active = active
@@ -56,7 +59,7 @@ struct BeamBorder<S: InsettableShape>: View {
     }
 
     var body: some View {
-        let running = active && screenActive
+        let running = active && screenActive && beamEnabled
 
         TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: !running || reduceMotion)) { context in
             let t = context.date.timeIntervalSinceReferenceDate
