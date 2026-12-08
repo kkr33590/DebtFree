@@ -194,3 +194,10 @@
 /* Notifications */
 "EMI due today" = "ഇന്ന് EMI അടയ്ക്കണം";
 "EMI due tomorrow" = "നാളെ EMI അടയ്ക്കണം";
+
+/* Settings */
+"Settings" = "സെറ്റിങ്സ്";
+"Effects" = "ഇഫക്റ്റുകൾ";
+"Border beam" = "ബോർഡർ ബീം";
+"Animated glowing border on the Next up card, result cards and the box you are typing in. Turn it off to save battery." = "\"അടുത്തത്\" കാർഡിലും റിസൾട്ട് കാർഡുകളിലും ടൈപ്പ് ചെയ്യുന്ന ബോക്സിലും ഓടുന്ന തിളക്കമുള്ള ബോർഡർ. ബാറ്ററി ലാഭിക്കാൻ ഓഫ് ചെയ്യാം.";
+"Done" = "പൂർത്തിയായി";
