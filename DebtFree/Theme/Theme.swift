@@ -117,7 +117,7 @@ enum Money {
     }
 }
 
-// MARK: - Colors
+// MARK: - Colors (green glow theme, light and dark)
 
 enum Theme {
     static let brand = Color.dynamic(
@@ -125,7 +125,7 @@ enum Theme {
         dark: Color(red: 0.20, green: 0.62, blue: 0.38))
     static let accent = Color(red: 0.18, green: 0.76, blue: 0.45)
     static let gold = Color(red: 0.96, green: 0.72, blue: 0.20)
-    static let purple = Color(red: 0.49, green: 0.34, blue: 0.76)
+    static let purple = Color(red: 0.55, green: 0.38, blue: 0.85)
     static let orange = Color(red: 0.93, green: 0.50, blue: 0.22)
 
     static let ink = Color.dynamic(
@@ -142,32 +142,59 @@ enum Theme {
     static let field = Color.dynamic(light: Color.white,
                                      dark: Color.white.opacity(0.12))
 
-    static let gradient = LinearGradient(
-        colors: [brand, Color(red: 0.04, green: 0.28, blue: 0.16)],
-        startPoint: .topLeading, endPoint: .bottomTrailing)
+    /// Color of the soft halo around cards (a little calmer in light mode).
+    static let glow = Color.dynamic(
+        light: Color(red: 0.18, green: 0.76, blue: 0.45).opacity(0.75),
+        dark: Color(red: 0.18, green: 0.76, blue: 0.45))
 
-    static let background = LinearGradient(
+    /// Glowing edge: green, then mint, then a small touch of gold.
+    static let edge = LinearGradient(
         colors: [
-            Color.dynamic(light: Color(red: 0.84, green: 0.94, blue: 0.88),
-                          dark: Color(red: 0.03, green: 0.10, blue: 0.07)),
-            Color.dynamic(light: Color(red: 0.94, green: 0.94, blue: 0.89),
-                          dark: Color(red: 0.05, green: 0.07, blue: 0.06))
+            Color(red: 0.18, green: 0.76, blue: 0.45).opacity(0.90),
+            Color(red: 0.45, green: 0.95, blue: 0.70).opacity(0.40),
+            Color(red: 0.96, green: 0.72, blue: 0.20).opacity(0.50)
         ],
         startPoint: .topLeading, endPoint: .bottomTrailing)
+
+    /// Fill for hero cards, buttons and selected pills: bright green sheen into deep green.
+    static let gradient = LinearGradient(
+        colors: [
+            Color.dynamic(light: Color(red: 0.12, green: 0.58, blue: 0.36),
+                          dark: Color(red: 0.25, green: 0.78, blue: 0.52)),
+            brand,
+            Color(red: 0.04, green: 0.28, blue: 0.16)
+        ],
+        startPoint: .topLeading, endPoint: .bottomTrailing)
+
+    /// Soft green glow coming from the top, fading into the base color.
+    static let background = RadialGradient(
+        colors: [
+            Color.dynamic(light: Color(red: 0.70, green: 0.93, blue: 0.80),
+                          dark: Color(red: 0.07, green: 0.30, blue: 0.18)),
+            Color.dynamic(light: Color(red: 0.86, green: 0.95, blue: 0.90),
+                          dark: Color(red: 0.03, green: 0.11, blue: 0.07)),
+            Color.dynamic(light: Color(red: 0.94, green: 0.94, blue: 0.89),
+                          dark: Color(red: 0.02, green: 0.06, blue: 0.04))
+        ],
+        center: .top,
+        startRadius: 0,
+        endRadius: 720)
 }
 
 // MARK: - Components
 
 extension View {
-    /// Light and fast card: solid fill and a thin border. No glass and no blur shadow,
-    /// so long lists scroll smoothly.
+    /// Glow card: soft fill, a halo made of thin layered borders (no blur and no shadow,
+    /// so scrolling stays smooth) and a bright gradient edge.
     func cardStyle() -> some View {
         let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
         return self
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.card, in: shape)
-            .overlay(shape.strokeBorder(Theme.border, lineWidth: 0.75))
+            .overlay(shape.stroke(Theme.glow.opacity(0.05), lineWidth: 10))
+            .overlay(shape.stroke(Theme.glow.opacity(0.10), lineWidth: 5))
+            .overlay(shape.strokeBorder(Theme.edge, lineWidth: 1))
     }
 }
 
@@ -183,6 +210,7 @@ struct Chip: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .background(color.opacity(0.15), in: shape)
+            .overlay(shape.strokeBorder(color.opacity(0.30), lineWidth: 0.5))
     }
 }
 
