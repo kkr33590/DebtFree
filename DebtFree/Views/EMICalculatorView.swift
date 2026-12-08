@@ -34,23 +34,23 @@ struct EMICalculatorView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 12) {
                 Text("EMI\nCalculator")
-                    .font(.appSize(34, .light, rounded: true))
+                    .font(.appSize(24, .light, rounded: true))
                     .foregroundStyle(Theme.ink)
                 inputs
                 result
             }
-            .padding(.horizontal)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
+            .padding(.horizontal, 14)
+            .padding(.top, 4)
+            .padding(.bottom, 16)
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.background)
     }
 
     private var inputs: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 10) {
             field("Loan amount (₹)", text: $amount, id: .amount)
             field("Interest rate (% per year)", text: $rate, id: .rate)
             field(inYears ? "Tenure (years)" : "Tenure (months)", text: $tenure, id: .tenure)
@@ -65,13 +65,13 @@ struct EMICalculatorView: View {
     }
 
     private func field(_ title: LocalizedStringKey, text: Binding<String>, id: Field) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
-        return VStack(alignment: .leading, spacing: 6) {
+        let shape = RoundedRectangle(cornerRadius: 11, style: .continuous)
+        return VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.app(.subheadline)).foregroundStyle(Theme.muted)
             TextField("0", text: text)
                 .keyboardType(.decimalPad)
                 .focused($focus, equals: id)
-                .padding(12)
+                .padding(9)
                 .background(Theme.field, in: shape)
                 .overlay(shape.strokeBorder(Theme.border, lineWidth: 0.75))
                 .borderBeam(shape, active: focus == id)
@@ -79,13 +79,13 @@ struct EMICalculatorView: View {
     }
 
     private var result: some View {
-        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
-        return VStack(alignment: .leading, spacing: 14) {
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        return VStack(alignment: .leading, spacing: 10) {
             Text("Monthly EMI")
                 .font(.app(.subheadline))
                 .foregroundStyle(.white.opacity(0.8))
             Text(Money.format(emi))
-                .font(.appSize(38, .semibold, rounded: true))
+                .font(.appSize(30, .semibold, rounded: true))
                 .foregroundStyle(.white)
 
             GeometryReader { geo in
@@ -95,7 +95,7 @@ struct EMICalculatorView: View {
                         .frame(width: geo.size.width * principalShare)
                 }
             }
-            .frame(height: 8)
+            .frame(height: 6)
 
             HStack {
                 summary("Principal", Money.format(principal))
@@ -103,14 +103,14 @@ struct EMICalculatorView: View {
                 summary("Total", Money.format(totalPayment))
             }
         }
-        .padding(20)
+        .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.gradient, in: shape)
         .borderBeam(shape)
     }
 
     private func summary(_ title: LocalizedStringKey, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 1) {
             Text(title).font(.app(.caption)).foregroundStyle(.white.opacity(0.75))
             Text(value)
                 .font(.app(.subheadline, .semibold))
