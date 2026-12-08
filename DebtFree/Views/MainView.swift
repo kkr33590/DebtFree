@@ -101,6 +101,14 @@ struct MainView: View {
         showRestartAlert = true
     }
 
+    /// Selected pill: gradient fill with a thin light edge. No shadow.
+    private func pill(corner: CGFloat) -> some View {
+        let shape = RoundedRectangle(cornerRadius: corner, style: .continuous)
+        return shape
+            .fill(Theme.gradient)
+            .overlay(shape.strokeBorder(Color.white.opacity(0.28), lineWidth: 0.75))
+    }
+
     // MARK: Header
 
     private var header: some View {
@@ -111,6 +119,8 @@ struct MainView: View {
                 .frame(width: 34, height: 34)
                 .background(Theme.gradient,
                             in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .strokeBorder(Color.white.opacity(0.28), lineWidth: 0.75))
             VStack(alignment: .leading, spacing: 1) {
                 Text("Debt-Free")
                     .font(.appSize(18, .semibold, rounded: true))
@@ -134,7 +144,7 @@ struct MainView: View {
         }
         .padding(2)
         .background(Theme.card, in: Capsule())
-        .overlay(Capsule().strokeBorder(Theme.border, lineWidth: 0.75))
+        .overlay(Capsule().strokeBorder(Theme.edge, lineWidth: 0.8))
     }
 
     private func languageButton(_ title: String, selected: Bool,
@@ -168,8 +178,7 @@ struct MainView: View {
                         .padding(.horizontal, 3)
                         .background {
                             if screen == item {
-                                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .fill(Theme.brand)
+                                pill(corner: 12)
                                     .matchedGeometryEffect(id: "topPill", in: topNS)
                             }
                         }
@@ -181,7 +190,9 @@ struct MainView: View {
         .padding(3)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous)
-            .strokeBorder(Theme.border, lineWidth: 0.75))
+            .stroke(Theme.glow.opacity(0.07), lineWidth: 5))
+        .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous)
+            .strokeBorder(Theme.edge, lineWidth: 0.9))
         .padding(.horizontal, 14)
         .padding(.bottom, 4)
     }
@@ -193,6 +204,7 @@ struct MainView: View {
             ForEach(AppScreen.allCases) { item in
                 if visited.contains(item) {
                     screenView(item)
+                        .environment(\.isScreenActive, screen == item)
                         .opacity(screen == item ? 1 : 0)
                         .allowsHitTesting(screen == item)
                         .accessibilityHidden(screen != item)
@@ -241,8 +253,7 @@ struct MainView: View {
                     .padding(.vertical, 2)
                     .background {
                         if screen == item {
-                            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .fill(Theme.brand)
+                            pill(corner: 14)
                                 .matchedGeometryEffect(id: "bottomPill", in: bottomNS)
                         }
                     }
@@ -257,17 +268,20 @@ struct MainView: View {
 }
 
 private extension View {
-    /// Liquid Glass on iOS 26+, frosted material on older iOS.
+    /// Liquid Glass on iOS 26+, frosted material on older iOS, plus a glowing edge.
     /// Glass is used only here, on the navigation layer.
     @ViewBuilder
     func glassBar() -> some View {
         let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
         if #available(iOS 26.0, *) {
-            self.glassEffect(.regular, in: shape)
+            self
+                .glassEffect(.regular, in: shape)
+                .overlay(shape.strokeBorder(Theme.edge, lineWidth: 0.9))
         } else {
             self
                 .background(.ultraThinMaterial, in: shape)
-                .overlay(shape.strokeBorder(Theme.border, lineWidth: 0.75))
+                .overlay(shape.stroke(Theme.glow.opacity(0.07), lineWidth: 6))
+                .overlay(shape.strokeBorder(Theme.edge, lineWidth: 0.9))
         }
     }
 }
