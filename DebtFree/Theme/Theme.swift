@@ -25,6 +25,17 @@ enum AppFont {
     /// true = every text in the app uses Bold Italic.
     static let forceBoldItalic = false
 
+    /// Size knob for the whole app. 1.0 = normal, 0.9 = 10% smaller, 0.85 = smaller still.
+    static let scale: CGFloat = 0.9
+
+    /// Texts are never made smaller than this, so they stay readable.
+    static let minimumSize: CGFloat = 11
+
+    static func scaled(_ size: CGFloat) -> CGFloat {
+        let value = (size * scale * 2).rounded() / 2
+        return min(size, max(minimumSize, value))
+    }
+
     private static func installed(_ names: [String]) -> String? {
         names.first { UIFont(name: $0, size: 12) != nil }
     }
@@ -62,21 +73,23 @@ enum AppFont {
 }
 
 extension Font {
-    /// Text-style font that scales with Dynamic Type.
+    /// Text-style font. Size = style size x AppFont.scale.
     static func app(_ style: Font.TextStyle, _ weight: Font.Weight? = nil) -> Font {
         let w: Font.Weight = weight ?? (style == .headline ? Font.Weight.semibold : Font.Weight.regular)
+        let size = AppFont.scaled(AppFont.baseSize(style))
         if let name = AppFont.name(for: w) {
-            return Font.custom(name, size: AppFont.baseSize(style), relativeTo: style)
+            return Font.custom(name, size: size, relativeTo: style)
         }
-        return Font.system(style, design: .default, weight: w)
+        return Font.system(size: size, weight: w)
     }
 
-    /// Fixed-size font for big titles and amounts.
+    /// Fixed-size font for big titles and amounts. Size = size x AppFont.scale.
     static func appSize(_ size: CGFloat, _ weight: Font.Weight = .regular, rounded: Bool = false) -> Font {
+        let scaled = AppFont.scaled(size)
         if let name = AppFont.name(for: weight) {
-            return Font.custom(name, size: size)
+            return Font.custom(name, size: scaled)
         }
-        return Font.system(size: size, weight: weight, design: rounded ? .rounded : .default)
+        return Font.system(size: scaled, weight: weight, design: rounded ? .rounded : .default)
     }
 }
 
@@ -149,9 +162,9 @@ extension View {
     /// Light and fast card: solid fill and a thin border. No glass and no blur shadow,
     /// so long lists scroll smoothly.
     func cardStyle() -> some View {
-        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
         return self
-            .padding(18)
+            .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.card, in: shape)
             .overlay(shape.strokeBorder(Theme.border, lineWidth: 0.75))
@@ -163,24 +176,24 @@ struct Chip: View {
     let color: Color
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 8, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 7, style: .continuous)
         Text(text)
             .font(.app(.caption, .medium))
             .foregroundStyle(color)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
             .background(color.opacity(0.15), in: shape)
     }
 }
 
 struct SoftButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
         configuration.label
             .font(.app(.subheadline, .medium))
             .foregroundStyle(Theme.ink)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 9)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
             .background(Theme.field, in: shape)
             .overlay(shape.strokeBorder(Theme.border, lineWidth: 0.75))
             .scaleEffect(configuration.isPressed ? 0.96 : 1)
