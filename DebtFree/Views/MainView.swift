@@ -76,8 +76,8 @@ struct MainView: View {
         .background(Theme.background.ignoresSafeArea())
         .safeAreaInset(edge: .bottom) {
             bottomBar
-                .padding(.horizontal, 10)
-                .padding(.bottom, 2)
+                .padding(.horizontal, 12)
+                .padding(.bottom, 0)
         }
         .sensoryFeedback(.selection, trigger: screen)
         .sheet(isPresented: $showSettings) { SettingsView() }
@@ -115,16 +115,16 @@ struct MainView: View {
     // MARK: Header
 
     private var header: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             Image(systemName: "indianrupeesign")
-                .font(.system(size: 15, weight: .bold))
+                .font(.system(size: 13, weight: .bold))
                 .foregroundStyle(.white)
-                .frame(width: 34, height: 34)
+                .frame(width: 28, height: 28)
                 .background(Theme.gradient,
-                            in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .strokeBorder(Color.white.opacity(0.28), lineWidth: 0.75))
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: 0) {
                 Text("Debt-Free")
                     .font(.appSize(18, .semibold, rounded: true))
                     .foregroundStyle(Theme.ink)
@@ -136,9 +136,9 @@ struct MainView: View {
             languageToggle
             settingsButton
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 4)
-        .padding(.bottom, 6)
+        .padding(.horizontal, 14)
+        .padding(.top, 2)
+        .padding(.bottom, 4)
     }
 
     private var settingsButton: some View {
@@ -146,9 +146,9 @@ struct MainView: View {
             showSettings = true
         } label: {
             Image(systemName: "gearshape")
-                .font(.system(size: 15, weight: .semibold))
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(Theme.ink)
-                .frame(width: 32, height: 32)
+                .frame(width: 28, height: 28)
                 .background(Theme.card, in: Circle())
                 .overlay(Circle().strokeBorder(Theme.edge, lineWidth: 0.8))
         }
@@ -171,8 +171,8 @@ struct MainView: View {
             Text(verbatim: title)
                 .font(.app(.footnote, .semibold))
                 .foregroundStyle(selected ? Color.white : Theme.ink)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
                 .background(selected ? Theme.brand : Color.clear, in: Capsule())
         }
         .buttonStyle(.plain)
@@ -181,7 +181,7 @@ struct MainView: View {
     // MARK: Top tabs
 
     private var topTabs: some View {
-        HStack(spacing: 3) {
+        HStack(spacing: 2) {
             ForEach(AppScreen.top) { item in
                 Button {
                     select(item)
@@ -192,11 +192,11 @@ struct MainView: View {
                         .lineLimit(2)
                         .minimumScaleFactor(0.8)
                         .foregroundStyle(screen == item ? Color.white : Theme.ink)
-                        .frame(maxWidth: .infinity, minHeight: 34)
-                        .padding(.horizontal, 3)
+                        .frame(maxWidth: .infinity, minHeight: 28)
+                        .padding(.horizontal, 2)
                         .background {
                             if screen == item {
-                                pill(corner: 12)
+                                pill(corner: 10)
                                     .matchedGeometryEffect(id: "topPill", in: topNS)
                             }
                         }
@@ -205,14 +205,14 @@ struct MainView: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(3)
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous)
-            .stroke(Theme.glow.opacity(0.07), lineWidth: 5))
-        .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous)
-            .strokeBorder(Theme.edge, lineWidth: 0.9))
-        .padding(.horizontal, 14)
-        .padding(.bottom, 4)
+        .padding(2)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+            .stroke(Theme.glow.opacity(0.07), lineWidth: 4))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+            .strokeBorder(Theme.edge, lineWidth: 0.8))
+        .padding(.horizontal, 12)
+        .padding(.bottom, 3)
     }
 
     // MARK: Screens
@@ -262,24 +262,24 @@ struct MainView: View {
     }
 
     private func barLabel(_ item: AppScreen) -> some View {
-        VStack(spacing: 3) {
+        VStack(spacing: 2) {
             Image(systemName: item.icon)
-                .font(.system(size: 17))
+                .font(.system(size: 15))
             Text(item.title)
                 .font(.appSize(10, .medium))
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
         }
-        .frame(maxWidth: .infinity, minHeight: 46)
-        .padding(.vertical, 2)
+        .frame(maxWidth: .infinity, minHeight: 38)
+        .padding(.vertical, 1)
         .contentShape(Rectangle())
     }
 
     @available(iOS 26.0, *)
     private var glassBottomBar: some View {
-        GlassEffectContainer(spacing: 6) {
-            HStack(spacing: 6) {
+        GlassEffectContainer(spacing: 5) {
+            HStack(spacing: 5) {
                 ForEach(AppScreen.bottom) { item in
                     let selected = screen == item
                     Button {
@@ -293,7 +293,7 @@ struct MainView: View {
                         selected
                             ? Glass.regular.tint(Theme.brand.opacity(0.6)).interactive()
                             : Glass.regular.interactive(),
-                        in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .glassEffectID(item.id, in: glassNS)
                 }
             }
@@ -301,7 +301,7 @@ struct MainView: View {
     }
 
     private var classicBottomBar: some View {
-        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
         return HStack(spacing: 0) {
             ForEach(AppScreen.bottom) { item in
                 Button {
@@ -311,7 +311,7 @@ struct MainView: View {
                         .foregroundStyle(screen == item ? Color.white : Theme.muted)
                         .background {
                             if screen == item {
-                                pill(corner: 14)
+                                pill(corner: 12)
                                     .matchedGeometryEffect(id: "bottomPill", in: bottomNS)
                             }
                         }
@@ -319,9 +319,9 @@ struct MainView: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(4)
+        .padding(3)
         .background(.ultraThinMaterial, in: shape)
-        .overlay(shape.stroke(Theme.glow.opacity(0.07), lineWidth: 6))
-        .overlay(shape.strokeBorder(Theme.edge, lineWidth: 0.9))
+        .overlay(shape.stroke(Theme.glow.opacity(0.07), lineWidth: 5))
+        .overlay(shape.strokeBorder(Theme.edge, lineWidth: 0.8))
     }
 }
