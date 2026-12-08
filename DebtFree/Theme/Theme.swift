@@ -25,11 +25,11 @@ enum AppFont {
     /// true = every text in the app uses Bold Italic.
     static let forceBoldItalic = false
 
-    /// Size knob for the whole app. 1.0 = normal, 0.9 = 10% smaller, 0.85 = smaller still.
-    static let scale: CGFloat = 0.9
+    /// Size knob for the whole app. 1.0 = normal, 0.8 = compact, 0.75 = smaller still.
+    static let scale: CGFloat = 0.8
 
     /// Texts are never made smaller than this, so they stay readable.
-    static let minimumSize: CGFloat = 11
+    static let minimumSize: CGFloat = 10
 
     static func scaled(_ size: CGFloat) -> CGFloat {
         let value = (size * scale * 2).rounded() / 2
@@ -184,17 +184,17 @@ enum Theme {
 // MARK: - Components
 
 extension View {
-    /// Glow card: soft fill, a halo made of thin layered borders (no blur and no shadow,
-    /// so scrolling stays smooth) and a bright gradient edge.
+    /// Compact glow card: soft fill, a halo made of thin layered borders (no blur and no
+    /// shadow, so scrolling stays smooth) and a bright gradient edge.
     func cardStyle() -> some View {
-        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
         return self
-            .padding(14)
+            .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.card, in: shape)
-            .overlay(shape.stroke(Theme.glow.opacity(0.05), lineWidth: 10))
-            .overlay(shape.stroke(Theme.glow.opacity(0.10), lineWidth: 5))
-            .overlay(shape.strokeBorder(Theme.edge, lineWidth: 1))
+            .overlay(shape.stroke(Theme.glow.opacity(0.05), lineWidth: 8))
+            .overlay(shape.stroke(Theme.glow.opacity(0.10), lineWidth: 4))
+            .overlay(shape.strokeBorder(Theme.edge, lineWidth: 0.9))
     }
 }
 
@@ -203,12 +203,12 @@ struct Chip: View {
     let color: Color
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 7, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
         Text(text)
             .font(.app(.caption, .medium))
             .foregroundStyle(color)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 2)
             .background(color.opacity(0.15), in: shape)
             .overlay(shape.strokeBorder(color.opacity(0.30), lineWidth: 0.5))
     }
@@ -216,12 +216,12 @@ struct Chip: View {
 
 struct SoftButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 9, style: .continuous)
         configuration.label
             .font(.app(.subheadline, .medium))
             .foregroundStyle(Theme.ink)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 7)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
             .background(Theme.field, in: shape)
             .overlay(shape.strokeBorder(Theme.border, lineWidth: 0.75))
             .scaleEffect(configuration.isPressed ? 0.96 : 1)
