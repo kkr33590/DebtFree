@@ -13,6 +13,7 @@ struct ContentView: View {
     var body: some View {
         MainView()
             .tint(Theme.brand)
+            .environment(\.font, Font.app(.body))
             .task(id: signature) {
                 await NotificationManager.requestAuthorization()
                 await NotificationManager.reschedule(for: loans)
