@@ -10,7 +10,7 @@ struct LoanDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 16) {
+            VStack(spacing: 10) {
                 header
                 details
                 if !loan.isClosed {
@@ -20,17 +20,19 @@ struct LoanDetailView: View {
                         Label("Mark this payment as paid", systemImage: "checkmark.circle.fill")
                             .font(.app(.headline))
                             .frame(maxWidth: .infinity)
-                            .padding()
+                            .padding(.vertical, 11)
                             .background(Theme.gradient,
-                                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                        in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                             .foregroundStyle(.white)
                     }
                     .sensoryFeedback(.success, trigger: loan.balance)
                 }
                 Button("Delete", role: .destructive) { confirmDelete = true }
-                    .padding(.top, 8)
+                    .font(.app(.subheadline))
+                    .padding(.top, 4)
             }
-            .padding()
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
         }
         .background(Theme.background)
         .navigationTitle(loan.name)
@@ -50,14 +52,15 @@ struct LoanDetailView: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
                 Image(systemName: loan.type.icon)
+                    .font(.system(size: 14))
                     .foregroundStyle(.white)
-                    .frame(width: 44, height: 44)
+                    .frame(width: 32, height: 32)
                     .background(loan.type.color.gradient,
-                                in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                VStack(alignment: .leading) {
+                                in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                VStack(alignment: .leading, spacing: 0) {
                     Text(loan.type.title).font(.app(.subheadline)).foregroundStyle(Theme.muted)
                     if !loan.lender.isEmpty {
                         Text(loan.lender).font(.app(.footnote)).foregroundStyle(Theme.muted)
@@ -65,7 +68,7 @@ struct LoanDetailView: View {
                 }
             }
             Text(Money.format(loan.balance))
-                .font(.appSize(34, .bold, rounded: true))
+                .font(.appSize(28, .bold, rounded: true))
             ProgressView(value: loan.paidFraction).tint(Theme.brand)
             Group {
                 if loan.isClosed {
@@ -82,7 +85,7 @@ struct LoanDetailView: View {
     }
 
     private var details: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 8) {
             row("Monthly payment", Money.format(loan.emi))
             if loan.type == .card && loan.creditLimit > 0 {
                 Divider()
