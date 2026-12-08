@@ -119,7 +119,7 @@ struct DebtPlanView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Text("Debt-Free\nPlan")
-                    .font(.system(size: 34, weight: .light, design: .rounded))
+                    .font(.appSize(34, .light, rounded: true))
                     .foregroundStyle(Theme.ink)
 
                 if items.isEmpty {
@@ -134,7 +134,7 @@ struct DebtPlanView: View {
                     statsCard(plan: plan, base: base)
                     chartCard(plan: plan, base: base)
                     Text("Every payment uses the EMI or minimum due you entered. Credit cards are counted at their minimum due, so paying a card in full clears it sooner.")
-                        .font(.footnote)
+                        .font(.app(.footnote))
                         .foregroundStyle(Theme.muted)
                 }
             }
@@ -152,7 +152,7 @@ struct DebtPlanView: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Extra you can pay each month (₹)")
-                    .font(.subheadline)
+                    .font(.app(.subheadline))
                     .foregroundStyle(Theme.muted)
                 TextField("0", text: $extra)
                     .keyboardType(.decimalPad)
@@ -164,7 +164,7 @@ struct DebtPlanView: View {
             }
 
             Text("Which debt first?")
-                .font(.subheadline)
+                .font(.app(.subheadline))
                 .foregroundStyle(Theme.muted)
             Picker("Strategy", selection: $strategy) {
                 ForEach(PlanStrategy.allCases) { s in
@@ -174,7 +174,7 @@ struct DebtPlanView: View {
             .pickerStyle(.segmented)
 
             Text(strategy.hint)
-                .font(.footnote)
+                .font(.app(.footnote))
                 .foregroundStyle(Theme.muted)
         }
         .cardStyle()
@@ -191,21 +191,21 @@ struct DebtPlanView: View {
     private func resultCard(_ plan: PlanResult) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Debt-free by")
-                .font(.subheadline)
+                .font(.app(.subheadline))
                 .foregroundStyle(.white.opacity(0.8))
             if plan.finished {
                 Text(dateText(plan.months))
-                    .font(.system(size: 38, weight: .semibold, design: .rounded))
+                    .font(.appSize(38, .semibold, rounded: true))
                     .foregroundStyle(.white)
                 Text("\(plan.months) months from now")
-                    .font(.subheadline)
+                    .font(.app(.subheadline))
                     .foregroundStyle(.white.opacity(0.8))
             } else {
                 Text("Not reachable yet")
-                    .font(.system(size: 30, weight: .semibold, design: .rounded))
+                    .font(.appSize(30, .semibold, rounded: true))
                     .foregroundStyle(.white)
                 Text("Your payments do not cover the interest. Add an extra amount or raise an EMI.")
-                    .font(.subheadline)
+                    .font(.app(.subheadline))
                     .foregroundStyle(.white.opacity(0.8))
             }
         }
@@ -240,7 +240,7 @@ struct DebtPlanView: View {
             Text(title).foregroundStyle(Theme.muted)
             Spacer()
             Text(value)
-                .fontWeight(.semibold)
+                .font(.app(.body, .semibold))
                 .foregroundStyle(highlight ? Theme.brand : Theme.ink)
         }
     }
@@ -267,9 +267,9 @@ struct DebtPlanView: View {
         let nameB = String(localized: "Without extra payment")
         let data = points(plan.balances, nameA) + points(base.balances, nameB)
         return VStack(alignment: .leading, spacing: 12) {
-            Text("Your road to debt-free").font(.title3.weight(.medium))
+            Text("Your road to debt-free").font(.app(.title3, .medium))
             Text("How your total debt comes down month by month.")
-                .font(.subheadline)
+                .font(.app(.subheadline))
                 .foregroundStyle(Theme.muted)
             Chart(data) { p in
                 LineMark(x: .value("Month", p.month),
