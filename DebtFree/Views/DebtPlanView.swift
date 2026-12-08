@@ -118,9 +118,9 @@ struct DebtPlanView: View {
         let base = DebtPlanner.simulate(items, extra: 0, strategy: strategy)
 
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 12) {
                 Text("Debt-Free\nPlan")
-                    .font(.appSize(34, .light, rounded: true))
+                    .font(.appSize(24, .light, rounded: true))
                     .foregroundStyle(Theme.ink)
 
                 if items.isEmpty {
@@ -139,9 +139,9 @@ struct DebtPlanView: View {
                         .foregroundStyle(Theme.muted)
                 }
             }
-            .padding(.horizontal)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
+            .padding(.horizontal, 14)
+            .padding(.top, 4)
+            .padding(.bottom, 16)
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.background)
@@ -150,16 +150,16 @@ struct DebtPlanView: View {
     // MARK: Settings
 
     private var settings: some View {
-        let fieldShape = RoundedRectangle(cornerRadius: 14, style: .continuous)
-        return VStack(alignment: .leading, spacing: 14) {
-            VStack(alignment: .leading, spacing: 6) {
+        let fieldShape = RoundedRectangle(cornerRadius: 11, style: .continuous)
+        return VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text("Extra you can pay each month (₹)")
                     .font(.app(.subheadline))
                     .foregroundStyle(Theme.muted)
                 TextField("0", text: $extra)
                     .keyboardType(.decimalPad)
                     .focused($extraFocused)
-                    .padding(12)
+                    .padding(9)
                     .background(Theme.field, in: fieldShape)
                     .overlay(fieldShape.strokeBorder(Theme.border, lineWidth: 0.75))
                     .borderBeam(fieldShape, active: extraFocused)
@@ -191,28 +191,28 @@ struct DebtPlanView: View {
     }
 
     private func resultCard(_ plan: PlanResult) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
-        return VStack(alignment: .leading, spacing: 8) {
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        return VStack(alignment: .leading, spacing: 6) {
             Text("Debt-free by")
                 .font(.app(.subheadline))
                 .foregroundStyle(.white.opacity(0.8))
             if plan.finished {
                 Text(dateText(plan.months))
-                    .font(.appSize(38, .semibold, rounded: true))
+                    .font(.appSize(30, .semibold, rounded: true))
                     .foregroundStyle(.white)
                 Text("\(plan.months) months from now")
                     .font(.app(.subheadline))
                     .foregroundStyle(.white.opacity(0.8))
             } else {
                 Text("Not reachable yet")
-                    .font(.appSize(30, .semibold, rounded: true))
+                    .font(.appSize(24, .semibold, rounded: true))
                     .foregroundStyle(.white)
                 Text("Your payments do not cover the interest. Add an extra amount or raise an EMI.")
                     .font(.app(.subheadline))
                     .foregroundStyle(.white.opacity(0.8))
             }
         }
-        .padding(20)
+        .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.gradient, in: shape)
         .borderBeam(shape)
@@ -220,7 +220,7 @@ struct DebtPlanView: View {
 
     private func statsCard(plan: PlanResult, base: PlanResult) -> some View {
         let sooner = max(0, base.months - plan.months)
-        return VStack(spacing: 12) {
+        return VStack(spacing: 8) {
             row("Extra each month", Money.format(extraValue))
             Divider()
             row("Total interest", plan.finished ? Money.format(plan.totalInterest) : "-")
@@ -270,7 +270,7 @@ struct DebtPlanView: View {
         let nameA = String(localized: "With your plan")
         let nameB = String(localized: "Without extra payment")
         let data = points(plan.balances, nameA) + points(base.balances, nameB)
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: 8) {
             Text("Your road to debt-free").font(.app(.title3, .medium))
             Text("How your total debt comes down month by month.")
                 .font(.app(.subheadline))
@@ -296,7 +296,7 @@ struct DebtPlanView: View {
             }
             .chartXAxisLabel("Months from now")
             .chartLegend(position: .bottom)
-            .frame(height: 220)
+            .frame(height: 180)
         }
         .cardStyle()
         .foregroundStyle(Theme.ink)
