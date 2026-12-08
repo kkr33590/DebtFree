@@ -74,8 +74,8 @@ struct MainView: View {
         .background(Theme.background.ignoresSafeArea())
         .safeAreaInset(edge: .bottom) {
             bottomBar
-                .padding(.horizontal, 12)
-                .padding(.bottom, 4)
+                .padding(.horizontal, 10)
+                .padding(.bottom, 2)
         }
         .sensoryFeedback(.selection, trigger: screen)
         .alert("Language / ഭാഷ", isPresented: $showRestartAlert) {
@@ -104,16 +104,16 @@ struct MainView: View {
     // MARK: Header
 
     private var header: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             Image(systemName: "indianrupeesign")
-                .font(.system(size: 18, weight: .bold))
+                .font(.system(size: 15, weight: .bold))
                 .foregroundStyle(.white)
-                .frame(width: 40, height: 40)
+                .frame(width: 34, height: 34)
                 .background(Theme.gradient,
-                            in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            VStack(alignment: .leading, spacing: 2) {
+                            in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            VStack(alignment: .leading, spacing: 1) {
                 Text("Debt-Free")
-                    .font(.appSize(20, .semibold, rounded: true))
+                    .font(.appSize(18, .semibold, rounded: true))
                     .foregroundStyle(Theme.ink)
                 Text(todayText)
                     .font(.app(.footnote))
@@ -122,9 +122,9 @@ struct MainView: View {
             Spacer()
             languageToggle
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 8)
-        .padding(.bottom, 10)
+        .padding(.horizontal, 16)
+        .padding(.top, 4)
+        .padding(.bottom, 6)
     }
 
     private var languageToggle: some View {
@@ -132,7 +132,7 @@ struct MainView: View {
             languageButton("EN", selected: !chosenMalayalam) { setLanguage(malayalam: false) }
             languageButton("മല", selected: chosenMalayalam) { setLanguage(malayalam: true) }
         }
-        .padding(3)
+        .padding(2)
         .background(Theme.card, in: Capsule())
         .overlay(Capsule().strokeBorder(Theme.border, lineWidth: 0.75))
     }
@@ -143,8 +143,8 @@ struct MainView: View {
             Text(verbatim: title)
                 .font(.app(.footnote, .semibold))
                 .foregroundStyle(selected ? Color.white : Theme.ink)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
                 .background(selected ? Theme.brand : Color.clear, in: Capsule())
         }
         .buttonStyle(.plain)
@@ -153,7 +153,7 @@ struct MainView: View {
     // MARK: Top tabs
 
     private var topTabs: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 3) {
             ForEach(AppScreen.top) { item in
                 Button {
                     select(item)
@@ -164,11 +164,11 @@ struct MainView: View {
                         .lineLimit(2)
                         .minimumScaleFactor(0.8)
                         .foregroundStyle(screen == item ? Color.white : Theme.ink)
-                        .frame(maxWidth: .infinity, minHeight: 40)
-                        .padding(.horizontal, 4)
+                        .frame(maxWidth: .infinity, minHeight: 34)
+                        .padding(.horizontal, 3)
                         .background {
                             if screen == item {
-                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
                                     .fill(Theme.brand)
                                     .matchedGeometryEffect(id: "topPill", in: topNS)
                             }
@@ -178,12 +178,12 @@ struct MainView: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(4)
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+        .padding(3)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous)
             .strokeBorder(Theme.border, lineWidth: 0.75))
-        .padding(.horizontal, 16)
-        .padding(.bottom, 6)
+        .padding(.horizontal, 14)
+        .padding(.bottom, 4)
     }
 
     // MARK: Screens
@@ -227,9 +227,9 @@ struct MainView: View {
                 Button {
                     select(item)
                 } label: {
-                    VStack(spacing: 4) {
+                    VStack(spacing: 3) {
                         Image(systemName: item.icon)
-                            .font(.system(size: 20))
+                            .font(.system(size: 17))
                         Text(item.title)
                             .font(.appSize(10, .medium))
                             .multilineTextAlignment(.center)
@@ -237,11 +237,11 @@ struct MainView: View {
                             .minimumScaleFactor(0.8)
                     }
                     .foregroundStyle(screen == item ? Color.white : Theme.muted)
-                    .frame(maxWidth: .infinity, minHeight: 52)
-                    .padding(.vertical, 4)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .padding(.vertical, 2)
                     .background {
                         if screen == item {
-                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
                                 .fill(Theme.brand)
                                 .matchedGeometryEffect(id: "bottomPill", in: bottomNS)
                         }
@@ -251,7 +251,7 @@ struct MainView: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(6)
+        .padding(4)
         .glassBar()
     }
 }
@@ -261,7 +261,7 @@ private extension View {
     /// Glass is used only here, on the navigation layer.
     @ViewBuilder
     func glassBar() -> some View {
-        let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
         if #available(iOS 26.0, *) {
             self.glassEffect(.regular, in: shape)
         } else {
