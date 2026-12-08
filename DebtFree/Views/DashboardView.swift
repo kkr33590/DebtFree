@@ -64,11 +64,11 @@ struct DashboardView: View {
                         systemImage: "banknote",
                         description: Text("Open Loans & EMIs from the bottom bar and tap + Add loan.")
                     )
-                    .padding(.top, 80)
+                    .padding(.top, 60)
                 } else {
-                    VStack(alignment: .leading, spacing: 22) {
+                    VStack(alignment: .leading, spacing: 14) {
                         Text("Your money\nat a glance")
-                            .font(.appSize(34, .light, rounded: true))
+                            .font(.appSize(24, .light, rounded: true))
                             .foregroundStyle(Theme.ink)
                         if let next = loans.first { nextUpCard(next) }
                         dueSection
@@ -78,9 +78,9 @@ struct DashboardView: View {
                         if !cardsWithLimit.isEmpty { cardUse }
                         if !openEntries.isEmpty { lentCard }
                     }
-                    .padding(.horizontal)
-                    .padding(.top, 8)
-                    .padding(.bottom, 24)
+                    .padding(.horizontal, 14)
+                    .padding(.top, 4)
+                    .padding(.bottom, 16)
                 }
             }
             .background(Theme.background)
@@ -91,8 +91,8 @@ struct DashboardView: View {
     // MARK: Next up
 
     private func nextUpCard(_ loan: Loan) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
-        return VStack(alignment: .leading, spacing: 12) {
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        return VStack(alignment: .leading, spacing: 8) {
             Group {
                 if overdueCount > 0 {
                     Text("Next up · \(overdueCount) overdue")
@@ -119,11 +119,11 @@ struct DashboardView: View {
                     .font(.app(.headline))
                     .foregroundStyle(Theme.brand)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .padding(.vertical, 9)
+                    .background(.white, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
             }
         }
-        .padding(20)
+        .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.gradient, in: shape)
         .borderBeam(shape)
@@ -133,7 +133,7 @@ struct DashboardView: View {
     // MARK: Due this month
 
     private var dueSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("Due this month").font(.app(.title3, .medium))
                 Spacer()
@@ -145,7 +145,7 @@ struct DashboardView: View {
             if dueThisMonth.isEmpty {
                 Text("Nothing left to pay this month.")
                     .foregroundStyle(Theme.muted)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, 4)
             } else {
                 VStack(spacing: 0) {
                     ForEach(dueThisMonth) { loan in
@@ -160,11 +160,11 @@ struct DashboardView: View {
 
     private var segments: some View {
         let total = max(1, paidThisMonth + dueThisMonth.count)
-        return HStack(spacing: 4) {
+        return HStack(spacing: 3) {
             ForEach(0..<total, id: \.self) { i in
                 Capsule()
                     .fill(i < paidThisMonth ? Theme.accent : Theme.accent.opacity(0.18))
-                    .frame(height: 4)
+                    .frame(height: 3)
             }
         }
     }
@@ -172,11 +172,11 @@ struct DashboardView: View {
     // MARK: Total
 
     private var totalCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 10) {
             Text("Total you owe").font(.app(.subheadline)).foregroundStyle(Theme.muted)
             Text(Money.format(totalDebt))
-                .font(.appSize(38, .semibold, rounded: true))
-            HStack(spacing: 12) {
+                .font(.appSize(30, .semibold, rounded: true))
+            HStack(spacing: 8) {
                 tile("Due this month", Money.format(dueThisMonth.reduce(0) { $0 + $1.emi }))
                 tile("Paid this month", "\(paidThisMonth)/\(paidThisMonth + dueThisMonth.count)")
             }
@@ -186,13 +186,13 @@ struct DashboardView: View {
     }
 
     private func tile(_ title: LocalizedStringKey, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 3) {
             Text(title).font(.app(.subheadline)).foregroundStyle(Theme.muted)
             Text(value).font(.app(.title3, .medium)).lineLimit(1).minimumScaleFactor(0.7)
         }
-        .padding(14)
+        .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.accent.opacity(0.10), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(Theme.accent.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     // MARK: Debt-free by
@@ -206,18 +206,18 @@ struct DashboardView: View {
         let goldInk = Color.dynamic(light: Color(red: 0.55, green: 0.33, blue: 0.04),
                                     dark: Theme.gold)
 
-        return VStack(alignment: .leading, spacing: 6) {
+        return VStack(alignment: .leading, spacing: 4) {
             Text("Debt-free by").font(.app(.subheadline)).foregroundStyle(Theme.muted)
             if plan.finished {
                 Text(date.formatted(.dateTime.month(.abbreviated).year()))
-                    .font(.appSize(30, .semibold, rounded: true))
+                    .font(.appSize(24, .semibold, rounded: true))
                     .foregroundStyle(goldInk)
                 Text("With your current EMIs · \(plan.months) months")
                     .font(.app(.footnote))
                     .foregroundStyle(Theme.muted)
             } else {
                 Text("Not reachable yet")
-                    .font(.appSize(26, .semibold, rounded: true))
+                    .font(.appSize(20, .semibold, rounded: true))
                     .foregroundStyle(goldInk)
                 Text("Your EMIs do not cover the interest. Open Debt-Free Plan to try an extra amount.")
                     .font(.app(.footnote))
@@ -231,26 +231,26 @@ struct DashboardView: View {
     // MARK: Where your debt is
 
     private var debtSplit: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 10) {
             Text("Where your debt is").font(.app(.title3, .medium))
-            HStack(spacing: 16) {
+            HStack(spacing: 12) {
                 Chart(groups) { g in
                     SectorMark(angle: .value("Owed", g.amount),
                                innerRadius: .ratio(0.72),
                                angularInset: 1.5)
                         .foregroundStyle(g.color)
                 }
-                .frame(width: 120, height: 120)
+                .frame(width: 92, height: 92)
                 .overlay {
                     VStack(spacing: 0) {
                         Text(Money.compact(totalDebt)).font(.app(.headline))
                         Text("total owed").font(.appSize(9)).foregroundStyle(Theme.muted)
                     }
                 }
-                VStack(spacing: 10) {
+                VStack(spacing: 6) {
                     ForEach(groups) { g in
-                        HStack(spacing: 8) {
-                            Circle().fill(g.color).frame(width: 12, height: 12)
+                        HStack(spacing: 6) {
+                            Circle().fill(g.color).frame(width: 9, height: 9)
                             Text(g.title).font(.app(.subheadline)).lineLimit(2)
                             Spacer(minLength: 4)
                             Text(Money.format(g.amount)).font(.app(.subheadline, .medium))
@@ -266,12 +266,12 @@ struct DashboardView: View {
     // MARK: Credit card use
 
     private var cardUse: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 8) {
             Text("Credit card use").font(.app(.title3, .medium))
             Text("Try to keep each card under 30% of its limit.")
                 .font(.app(.subheadline))
                 .foregroundStyle(Theme.muted)
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 18) {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 ForEach(cardsWithLimit) { loan in
                     CardGauge(loan: loan)
                 }
@@ -287,7 +287,7 @@ struct DashboardView: View {
         let owedToMe = openEntries.filter { $0.isLent }.reduce(0) { $0 + $1.amount }
         let iOwe = openEntries.filter { !$0.isLent }.reduce(0) { $0 + $1.amount }
 
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: 8) {
             Text("Lent & borrowed").font(.app(.title3, .medium))
             Text("Money between you and friends or family.")
                 .font(.app(.subheadline))
@@ -327,18 +327,18 @@ private struct CardGauge: View {
     }
 
     var body: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 4) {
             ZStack {
                 Circle()
                     .trim(from: 0.5, to: 1.0)
-                    .stroke(Theme.border, style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                    .stroke(Theme.border, style: StrokeStyle(lineWidth: 9, lineCap: .round))
                 Circle()
                     .trim(from: 0.5, to: 0.5 + 0.5 * used)
-                    .stroke(color, style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                    .stroke(color, style: StrokeStyle(lineWidth: 9, lineCap: .round))
             }
-            .frame(width: 104, height: 104)
-            .padding(6)
-            .frame(height: 64, alignment: .top)
+            .frame(width: 84, height: 84)
+            .padding(5)
+            .frame(height: 52, alignment: .top)
             .clipped()
             .overlay(alignment: .bottom) {
                 Text("\(Int(used * 100))%")
@@ -360,7 +360,7 @@ private struct DueRow: View {
     let loan: Loan
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             VStack(spacing: 0) {
                 Text(loan.nextDueDate.formatted(.dateTime.day()))
                     .font(.app(.title3, .medium))
@@ -368,9 +368,9 @@ private struct DueRow: View {
                     .font(.app(.caption))
                     .foregroundStyle(Theme.muted)
             }
-            .frame(width: 40)
+            .frame(width: 34)
 
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(loan.name).font(.app(.headline, .regular)).lineLimit(1)
                 Chip(text: loan.isOverdue ? String(localized: "Overdue") : loan.type.title,
                      color: loan.isOverdue ? Color.red : Theme.brand)
@@ -383,6 +383,6 @@ private struct DueRow: View {
             Button("Mark paid") { loan.markPaid() }
                 .buttonStyle(SoftButtonStyle())
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, 6)
     }
 }
