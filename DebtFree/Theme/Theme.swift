@@ -15,6 +15,73 @@ enum Keyboard {
     }
 }
 
+// MARK: - Fonts
+
+/// All fonts of the app are decided here.
+/// Heavy text (headings, amounts, buttons) uses Product Sans Bold, or Bold Italic if
+/// that is the only file installed. Normal text uses Product Sans Regular if installed,
+/// otherwise the system font.
+enum AppFont {
+    /// true = every text in the app uses Bold Italic.
+    static let forceBoldItalic = false
+
+    private static func installed(_ names: [String]) -> String? {
+        names.first { UIFont(name: $0, size: 12) != nil }
+    }
+
+    private static let regularName = installed(["ProductSans-Regular", "Product Sans Regular"])
+    private static let boldName = installed(["ProductSans-Bold", "Product Sans Bold"])
+    private static let boldItalicName = installed(["ProductSans-BoldItalic", "Product Sans Bold Italic"])
+
+    static func name(for weight: Font.Weight) -> String? {
+        if forceBoldItalic { return boldItalicName }
+        switch weight {
+        case .semibold, .bold, .heavy, .black:
+            return boldName ?? boldItalicName
+        default:
+            return regularName
+        }
+    }
+
+    static func baseSize(_ style: Font.TextStyle) -> CGFloat {
+        switch style {
+        case .largeTitle: return 34
+        case .title: return 28
+        case .title2: return 22
+        case .title3: return 20
+        case .headline: return 17
+        case .body: return 17
+        case .callout: return 16
+        case .subheadline: return 15
+        case .footnote: return 13
+        case .caption: return 12
+        case .caption2: return 11
+        default: return 17
+        }
+    }
+}
+
+extension Font {
+    /// Text-style font that scales with Dynamic Type.
+    static func app(_ style: Font.TextStyle, _ weight: Font.Weight? = nil) -> Font {
+        let w: Font.Weight = weight ?? (style == .headline ? Font.Weight.semibold : Font.Weight.regular)
+        if let name = AppFont.name(for: w) {
+            return Font.custom(name, size: AppFont.baseSize(style), relativeTo: style)
+        }
+        return Font.system(style, design: .default, weight: w)
+    }
+
+    /// Fixed-size font for big titles and amounts.
+    static func appSize(_ size: CGFloat, _ weight: Font.Weight = .regular, rounded: Bool = false) -> Font {
+        if let name = AppFont.name(for: weight) {
+            return Font.custom(name, size: size)
+        }
+        return Font.system(size: size, weight: weight, design: rounded ? .rounded : .default)
+    }
+}
+
+// MARK: - Money
+
 enum Money {
     private static let formatter: NumberFormatter = {
         let f = NumberFormatter()
@@ -36,6 +103,8 @@ enum Money {
         return "₹\(Int(v))"
     }
 }
+
+// MARK: - Colors
 
 enum Theme {
     static let brand = Color.dynamic(
@@ -74,6 +143,8 @@ enum Theme {
         startPoint: .topLeading, endPoint: .bottomTrailing)
 }
 
+// MARK: - Components
+
 extension View {
     /// Light and fast card: solid fill and a thin border. No glass and no blur shadow,
     /// so long lists scroll smoothly.
@@ -94,7 +165,7 @@ struct Chip: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 8, style: .continuous)
         Text(text)
-            .font(.caption.weight(.medium))
+            .font(.app(.caption, .medium))
             .foregroundStyle(color)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
@@ -106,7 +177,7 @@ struct SoftButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         configuration.label
-            .font(.subheadline.weight(.medium))
+            .font(.app(.subheadline, .medium))
             .foregroundStyle(Theme.ink)
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
