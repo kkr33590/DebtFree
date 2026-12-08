@@ -67,14 +67,15 @@ struct LoansView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 10) {
                     Text(section.title)
-                        .font(.appSize(34, .light, rounded: true))
+                        .font(.appSize(26, .light, rounded: true))
                         .foregroundStyle(Theme.ink)
                     Text(section.subtitle)
+                        .font(.app(.footnote))
                         .foregroundStyle(Theme.muted)
 
-                    VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 10) {
                         HStack {
                             Text("Your list").font(.app(.title3, .medium))
                             Spacer()
@@ -82,14 +83,15 @@ struct LoansView: View {
                                 Text(section.addButton)
                                     .font(.app(.subheadline, .medium))
                                     .foregroundStyle(.white)
-                                    .padding(.horizontal, 16)
-                                    .padding(.vertical, 12)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 8)
                                     .background(Theme.brand,
-                                                in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                                in: RoundedRectangle(cornerRadius: 11, style: .continuous))
                             }
                         }
                         if loans.isEmpty {
                             Text("Nothing here yet. Tap the green button to add one.")
+                                .font(.app(.footnote))
                                 .foregroundStyle(Theme.muted)
                         }
                         ForEach(loans) { loan in
@@ -100,7 +102,9 @@ struct LoansView: View {
                     .cardStyle()
                     .foregroundStyle(Theme.ink)
                 }
-                .padding()
+                .padding(.horizontal, 14)
+                .padding(.top, 4)
+                .padding(.bottom, 16)
             }
             .background(Theme.background)
             .toolbar(.hidden, for: .navigationBar)
@@ -154,11 +158,11 @@ private struct LoanCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 4) {
                     Text(loan.name).font(.app(.title3, .medium))
-                    HStack(spacing: 8) {
+                    HStack(spacing: 6) {
                         Chip(text: loan.type.title, color: Theme.brand)
                         if !loan.lender.isEmpty {
                             Text(loan.lender).font(.app(.footnote)).foregroundStyle(Theme.muted)
@@ -168,11 +172,11 @@ private struct LoanCard: View {
                 Spacer()
                 Text(loan.isClosed ? String(localized: "Closed") : String(localized: "Details"))
                     .font(.app(.subheadline, .medium))
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
                     .background(Theme.field,
-                                in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous)
                         .strokeBorder(Theme.border, lineWidth: 0.75))
             }
 
@@ -183,7 +187,7 @@ private struct LoanCard: View {
             }
 
             if let used = usedFraction {
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 4) {
                     ProgressView(value: used).tint(gaugeColor)
                     Text("Try to keep each card under 30% of its limit.")
                         .font(.app(.footnote))
@@ -191,25 +195,26 @@ private struct LoanCard: View {
                 }
             }
 
-            VStack(alignment: .leading, spacing: 4) {
+            HStack {
                 Text("Due date").font(.app(.subheadline)).foregroundStyle(Theme.muted)
-                Text("Due on \(loan.dueDay)").font(.app(.title3, .medium))
+                Spacer()
+                Text("Due on \(loan.dueDay)").font(.app(.subheadline, .medium))
             }
 
             if let endText {
                 Text(endText).font(.app(.footnote)).foregroundStyle(Theme.muted)
             }
         }
-        .padding(16)
+        .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.dynamic(light: Color.white.opacity(0.7), dark: Color.white.opacity(0.05)),
-                    in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
             .strokeBorder(Theme.border, lineWidth: 0.75))
     }
 
     private func stat(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.app(.subheadline)).foregroundStyle(Theme.muted)
             Text(value)
                 .font(.app(.headline))
