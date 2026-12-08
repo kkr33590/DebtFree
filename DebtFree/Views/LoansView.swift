@@ -69,18 +69,18 @@ struct LoansView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(section.title)
-                        .font(.system(size: 34, weight: .light, design: .rounded))
+                        .font(.appSize(34, .light, rounded: true))
                         .foregroundStyle(Theme.ink)
                     Text(section.subtitle)
                         .foregroundStyle(Theme.muted)
 
                     VStack(alignment: .leading, spacing: 14) {
                         HStack {
-                            Text("Your list").font(.title3.weight(.medium))
+                            Text("Your list").font(.app(.title3, .medium))
                             Spacer()
                             Button { showAdd = true } label: {
                                 Text(section.addButton)
-                                    .font(.subheadline.weight(.medium))
+                                    .font(.app(.subheadline, .medium))
                                     .foregroundStyle(.white)
                                     .padding(.horizontal, 16)
                                     .padding(.vertical, 12)
@@ -157,17 +157,17 @@ private struct LoanCard: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(loan.name).font(.title3.weight(.medium))
+                    Text(loan.name).font(.app(.title3, .medium))
                     HStack(spacing: 8) {
                         Chip(text: loan.type.title, color: Theme.brand)
                         if !loan.lender.isEmpty {
-                            Text(loan.lender).font(.footnote).foregroundStyle(Theme.muted)
+                            Text(loan.lender).font(.app(.footnote)).foregroundStyle(Theme.muted)
                         }
                     }
                 }
                 Spacer()
                 Text(loan.isClosed ? String(localized: "Closed") : String(localized: "Details"))
-                    .font(.subheadline.weight(.medium))
+                    .font(.app(.subheadline, .medium))
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)
                     .background(Theme.field,
@@ -186,18 +186,18 @@ private struct LoanCard: View {
                 VStack(alignment: .leading, spacing: 6) {
                     ProgressView(value: used).tint(gaugeColor)
                     Text("Try to keep each card under 30% of its limit.")
-                        .font(.footnote)
+                        .font(.app(.footnote))
                         .foregroundStyle(Theme.muted)
                 }
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Due date").font(.subheadline).foregroundStyle(Theme.muted)
-                Text("Due on \(loan.dueDay)").font(.title3.weight(.medium))
+                Text("Due date").font(.app(.subheadline)).foregroundStyle(Theme.muted)
+                Text("Due on \(loan.dueDay)").font(.app(.title3, .medium))
             }
 
             if let endText {
-                Text(endText).font(.footnote).foregroundStyle(Theme.muted)
+                Text(endText).font(.app(.footnote)).foregroundStyle(Theme.muted)
             }
         }
         .padding(16)
@@ -210,9 +210,9 @@ private struct LoanCard: View {
 
     private func stat(_ title: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.subheadline).foregroundStyle(Theme.muted)
+            Text(title).font(.app(.subheadline)).foregroundStyle(Theme.muted)
             Text(value)
-                .font(.headline)
+                .font(.app(.headline))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
