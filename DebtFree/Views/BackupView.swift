@@ -99,17 +99,20 @@ struct BackupView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 10) {
                 Text("Backup")
-                    .font(.appSize(34, .light, rounded: true))
+                    .font(.appSize(26, .light, rounded: true))
                     .foregroundStyle(Theme.ink)
                 Text("Save a copy of everything in this app, or restore it later.")
+                    .font(.app(.footnote))
                     .foregroundStyle(Theme.muted)
 
                 actions
                 tips
             }
-            .padding()
+            .padding(.horizontal, 14)
+            .padding(.top, 4)
+            .padding(.bottom, 16)
         }
         .background(Theme.background)
         .fileImporter(isPresented: $showImporter,
@@ -136,7 +139,7 @@ struct BackupView: View {
     }
 
     private var actions: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 10) {
             Text("\(loans.count) loans, cards and chitties · \(entries.count) lent/borrowed entries")
                 .font(.app(.subheadline))
                 .foregroundStyle(Theme.muted)
@@ -147,9 +150,9 @@ struct BackupView: View {
                     .font(.app(.headline))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
+                    .padding(.vertical, 10)
                     .background(Theme.brand,
-                                in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                in: RoundedRectangle(cornerRadius: 11, style: .continuous))
             }
 
             Button {
@@ -158,7 +161,7 @@ struct BackupView: View {
                 Label("Restore from backup", systemImage: "square.and.arrow.down")
                     .font(.app(.headline))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
+                    .padding(.vertical, 8)
             }
             .buttonStyle(SoftButtonStyle())
         }
@@ -167,7 +170,7 @@ struct BackupView: View {
     }
 
     private var tips: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 6) {
             Text("Good to know").font(.app(.headline))
             Text("• Save the file in Files or iCloud Drive.")
             Text("• Make a backup before you install a new version of the app. Reinstalling a sideloaded app can erase its data.")
