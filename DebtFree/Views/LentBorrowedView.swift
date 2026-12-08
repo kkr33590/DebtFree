@@ -20,7 +20,7 @@ struct LentBorrowedView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Lent & Borrowed")
-                    .font(.system(size: 34, weight: .light, design: .rounded))
+                    .font(.appSize(34, .light, rounded: true))
                     .foregroundStyle(Theme.ink)
                 Text("Money between you and friends or family.")
                     .foregroundStyle(Theme.muted)
@@ -39,7 +39,7 @@ struct LentBorrowedView: View {
                 Text("Others owe you").foregroundStyle(Theme.muted)
                 Spacer()
                 Text(Money.format(othersOweYou))
-                    .font(.title3.weight(.semibold))
+                    .font(.app(.title3, .semibold))
                     .foregroundStyle(Theme.brand)
             }
             Divider()
@@ -47,7 +47,7 @@ struct LentBorrowedView: View {
                 Text("You owe others").foregroundStyle(Theme.muted)
                 Spacer()
                 Text(Money.format(youOweOthers))
-                    .font(.title3.weight(.semibold))
+                    .font(.app(.title3, .semibold))
                     .foregroundStyle(Color.red)
             }
         }
@@ -58,11 +58,11 @@ struct LentBorrowedView: View {
     private var listCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("People").font(.title3.weight(.medium))
+                Text("People").font(.app(.title3, .medium))
                 Spacer()
                 Button { showAdd = true } label: {
                     Text("+ Add entry")
-                        .font(.subheadline.weight(.medium))
+                        .font(.app(.subheadline, .medium))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
@@ -87,7 +87,7 @@ struct LentBorrowedView: View {
 
             if !settled.isEmpty {
                 Text("Settled")
-                    .font(.subheadline)
+                    .font(.app(.subheadline))
                     .foregroundStyle(Theme.muted)
                     .padding(.top, 8)
                 VStack(spacing: 0) {
@@ -122,7 +122,7 @@ private struct EntryRow: View {
                         Text("Pay to \(entry.person)")
                     }
                 }
-                .font(.headline.weight(.regular))
+                .font(.app(.headline, .regular))
                 .lineLimit(1)
 
                 HStack(spacing: 8) {
@@ -130,13 +130,13 @@ private struct EntryRow: View {
                          color: entry.isLent ? Theme.purple : Theme.orange)
                     if let due = entry.dueDate, !entry.isSettled {
                         Text("Due \(due.formatted(.dateTime.day().month(.abbreviated)))")
-                            .font(.caption)
+                            .font(.app(.caption))
                             .foregroundStyle(isOverdue ? Color.red : Theme.muted)
                     }
                 }
                 if !entry.note.isEmpty {
                     Text(entry.note)
-                        .font(.caption)
+                        .font(.app(.caption))
                         .foregroundStyle(Theme.muted)
                         .lineLimit(1)
                 }
@@ -146,7 +146,7 @@ private struct EntryRow: View {
 
             VStack(alignment: .trailing, spacing: 6) {
                 Text(Money.format(entry.amount))
-                    .font(.subheadline.weight(.medium))
+                    .font(.app(.subheadline, .medium))
                 Button(entry.isSettled ? String(localized: "Undo") : String(localized: "Mark settled")) {
                     entry.isSettled.toggle()
                     entry.settledDate = entry.isSettled ? Date() : nil
