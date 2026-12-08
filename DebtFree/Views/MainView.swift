@@ -58,9 +58,11 @@ struct MainView: View {
     @State private var visited: Set<AppScreen> = [.dashboard]
     @State private var chosenMalayalam: Bool = AppLanguage.isMalayalam
     @State private var showRestartAlert = false
+    @State private var showSettings = false
 
     @Namespace private var topNS
     @Namespace private var bottomNS
+    @Namespace private var glassNS
 
     private let todayText = Date().formatted(
         .dateTime.weekday(.abbreviated).day().month(.abbreviated).year())
@@ -78,6 +80,7 @@ struct MainView: View {
                 .padding(.bottom, 2)
         }
         .sensoryFeedback(.selection, trigger: screen)
+        .sheet(isPresented: $showSettings) { SettingsView() }
         .alert("Language / ഭാഷ", isPresented: $showRestartAlert) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -131,10 +134,25 @@ struct MainView: View {
             }
             Spacer()
             languageToggle
+            settingsButton
         }
         .padding(.horizontal, 16)
         .padding(.top, 4)
         .padding(.bottom, 6)
+    }
+
+    private var settingsButton: some View {
+        Button {
+            showSettings = true
+        } label: {
+            Image(systemName: "gearshape")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Theme.ink)
+                .frame(width: 32, height: 32)
+                .background(Theme.card, in: Circle())
+                .overlay(Circle().strokeBorder(Theme.edge, lineWidth: 0.8))
+        }
+        .buttonStyle(.plain)
     }
 
     private var languageToggle: some View {
@@ -233,55 +251,77 @@ struct MainView: View {
 
     // MARK: Bottom bar
 
+    /// iOS 26+: every option is its own Liquid Glass button. Older iOS: frosted bar.
+    @ViewBuilder
     private var bottomBar: some View {
-        HStack(spacing: 0) {
+        if #available(iOS 26.0, *) {
+            glassBottomBar
+        } else {
+            classicBottomBar
+        }
+    }
+
+    private func barLabel(_ item: AppScreen) -> some View {
+        VStack(spacing: 3) {
+            Image(systemName: item.icon)
+                .font(.system(size: 17))
+            Text(item.title)
+                .font(.appSize(10, .medium))
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity, minHeight: 46)
+        .padding(.vertical, 2)
+        .contentShape(Rectangle())
+    }
+
+    @available(iOS 26.0, *)
+    private var glassBottomBar: some View {
+        GlassEffectContainer(spacing: 6) {
+            HStack(spacing: 6) {
+                ForEach(AppScreen.bottom) { item in
+                    let selected = screen == item
+                    Button {
+                        select(item)
+                    } label: {
+                        barLabel(item)
+                            .foregroundStyle(selected ? Color.white : Theme.ink)
+                    }
+                    .buttonStyle(.plain)
+                    .glassEffect(
+                        selected
+                            ? Glass.regular.tint(Theme.brand.opacity(0.6)).interactive()
+                            : Glass.regular.interactive(),
+                        in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .glassEffectID(item.id, in: glassNS)
+                }
+            }
+        }
+    }
+
+    private var classicBottomBar: some View {
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        return HStack(spacing: 0) {
             ForEach(AppScreen.bottom) { item in
                 Button {
                     select(item)
                 } label: {
-                    VStack(spacing: 3) {
-                        Image(systemName: item.icon)
-                            .font(.system(size: 17))
-                        Text(item.title)
-                            .font(.appSize(10, .medium))
-                            .multilineTextAlignment(.center)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.8)
-                    }
-                    .foregroundStyle(screen == item ? Color.white : Theme.muted)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .padding(.vertical, 2)
-                    .background {
-                        if screen == item {
-                            pill(corner: 14)
-                                .matchedGeometryEffect(id: "bottomPill", in: bottomNS)
+                    barLabel(item)
+                        .foregroundStyle(screen == item ? Color.white : Theme.muted)
+                        .background {
+                            if screen == item {
+                                pill(corner: 14)
+                                    .matchedGeometryEffect(id: "bottomPill", in: bottomNS)
+                            }
                         }
-                    }
-                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
         }
         .padding(4)
-        .glassBar()
-    }
-}
-
-private extension View {
-    /// Liquid Glass on iOS 26+, frosted material on older iOS, plus a glowing edge.
-    /// Glass is used only here, on the navigation layer.
-    @ViewBuilder
-    func glassBar() -> some View {
-        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
-        if #available(iOS 26.0, *) {
-            self
-                .glassEffect(.regular, in: shape)
-                .overlay(shape.strokeBorder(Theme.edge, lineWidth: 0.9))
-        } else {
-            self
-                .background(.ultraThinMaterial, in: shape)
-                .overlay(shape.stroke(Theme.glow.opacity(0.07), lineWidth: 6))
-                .overlay(shape.strokeBorder(Theme.edge, lineWidth: 0.9))
-        }
+        .background(.ultraThinMaterial, in: shape)
+        .overlay(shape.stroke(Theme.glow.opacity(0.07), lineWidth: 6))
+        .overlay(shape.strokeBorder(Theme.edge, lineWidth: 0.9))
     }
 }
