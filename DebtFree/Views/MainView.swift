@@ -113,10 +113,10 @@ struct MainView: View {
                             in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text("Debt-Free")
-                    .font(.system(size: 20, weight: .semibold, design: .rounded))
+                    .font(.appSize(20, .semibold, rounded: true))
                     .foregroundStyle(Theme.ink)
                 Text(todayText)
-                    .font(.footnote)
+                    .font(.app(.footnote))
                     .foregroundStyle(Theme.muted)
             }
             Spacer()
@@ -141,7 +141,7 @@ struct MainView: View {
                                 action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(verbatim: title)
-                .font(.footnote.weight(.semibold))
+                .font(.app(.footnote, .semibold))
                 .foregroundStyle(selected ? Color.white : Theme.ink)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
@@ -159,7 +159,7 @@ struct MainView: View {
                     select(item)
                 } label: {
                     Text(item.title)
-                        .font(.footnote.weight(.medium))
+                        .font(.app(.footnote, .medium))
                         .multilineTextAlignment(.center)
                         .lineLimit(2)
                         .minimumScaleFactor(0.8)
@@ -231,7 +231,7 @@ struct MainView: View {
                         Image(systemName: item.icon)
                             .font(.system(size: 20))
                         Text(item.title)
-                            .font(.system(size: 10, weight: .medium))
+                            .font(.appSize(10, .medium))
                             .multilineTextAlignment(.center)
                             .lineLimit(2)
                             .minimumScaleFactor(0.8)
