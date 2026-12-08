@@ -91,7 +91,8 @@ struct DashboardView: View {
     // MARK: Next up
 
     private func nextUpCard(_ loan: Loan) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+        return VStack(alignment: .leading, spacing: 12) {
             Group {
                 if overdueCount > 0 {
                     Text("Next up · \(overdueCount) overdue")
@@ -124,7 +125,8 @@ struct DashboardView: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.gradient, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .background(Theme.gradient, in: shape)
+        .borderBeam(shape)
         .sensoryFeedback(.success, trigger: loan.balance)
     }
 
