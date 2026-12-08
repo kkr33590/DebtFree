@@ -18,23 +18,26 @@ struct LentBorrowedView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 10) {
                 Text("Lent & Borrowed")
-                    .font(.appSize(34, .light, rounded: true))
+                    .font(.appSize(26, .light, rounded: true))
                     .foregroundStyle(Theme.ink)
                 Text("Money between you and friends or family.")
+                    .font(.app(.footnote))
                     .foregroundStyle(Theme.muted)
                 summary
                 listCard
             }
-            .padding()
+            .padding(.horizontal, 14)
+            .padding(.top, 4)
+            .padding(.bottom, 16)
         }
         .background(Theme.background)
         .sheet(isPresented: $showAdd) { AddMoneyEntryView() }
     }
 
     private var summary: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("Others owe you").foregroundStyle(Theme.muted)
                 Spacer()
@@ -56,7 +59,7 @@ struct LentBorrowedView: View {
     }
 
     private var listCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("People").font(.app(.title3, .medium))
                 Spacer()
@@ -64,15 +67,16 @@ struct LentBorrowedView: View {
                     Text("+ Add entry")
                         .font(.app(.subheadline, .medium))
                         .foregroundStyle(.white)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 12)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
                         .background(Theme.brand,
-                                    in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                    in: RoundedRectangle(cornerRadius: 11, style: .continuous))
                 }
             }
 
             if entries.isEmpty {
                 Text("Nothing here yet. Tap the green button to add one.")
+                    .font(.app(.footnote))
                     .foregroundStyle(Theme.muted)
             }
 
@@ -89,7 +93,7 @@ struct LentBorrowedView: View {
                 Text("Settled")
                     .font(.app(.subheadline))
                     .foregroundStyle(Theme.muted)
-                    .padding(.top, 8)
+                    .padding(.top, 4)
                 VStack(spacing: 0) {
                     ForEach(settled) { entry in
                         EntryRow(entry: entry)
@@ -113,8 +117,8 @@ private struct EntryRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 6) {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 4) {
                 Group {
                     if entry.isLent {
                         Text("Collect from \(entry.person)")
@@ -125,7 +129,7 @@ private struct EntryRow: View {
                 .font(.app(.headline, .regular))
                 .lineLimit(1)
 
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     Chip(text: entry.isLent ? String(localized: "I lent") : String(localized: "I borrowed"),
                          color: entry.isLent ? Theme.purple : Theme.orange)
                     if let due = entry.dueDate, !entry.isSettled {
@@ -144,7 +148,7 @@ private struct EntryRow: View {
 
             Spacer(minLength: 4)
 
-            VStack(alignment: .trailing, spacing: 6) {
+            VStack(alignment: .trailing, spacing: 4) {
                 Text(Money.format(entry.amount))
                     .font(.app(.subheadline, .medium))
                 Button(entry.isSettled ? String(localized: "Undo") : String(localized: "Mark settled")) {
@@ -154,7 +158,7 @@ private struct EntryRow: View {
                 .buttonStyle(SoftButtonStyle())
             }
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, 6)
         .opacity(entry.isSettled ? 0.6 : 1)
         .contextMenu {
             Button("Delete", role: .destructive) { context.delete(entry) }
