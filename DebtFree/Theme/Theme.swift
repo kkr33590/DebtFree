@@ -5,6 +5,17 @@ extension Color {
     static func dynamic(light: Color, dark: Color) -> Color {
         Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(dark) : UIColor(light) })
     }
+
+    /// Color from a hex number, for example Color(auroraHex: 0x22C55E).
+    init(auroraHex hex: UInt32) {
+        self.init(
+            .sRGB,
+            red: Double((hex >> 16) & 0xFF) / 255,
+            green: Double((hex >> 8) & 0xFF) / 255,
+            blue: Double(hex & 0xFF) / 255,
+            opacity: 1
+        )
+    }
 }
 
 enum Keyboard {
@@ -117,84 +128,70 @@ enum Money {
     }
 }
 
-// MARK: - Colors (green glow theme, light and dark)
+// MARK: - Colors (Aurora design language, in green)
+//
+// AuroraKit's AuroraTheme has 7 colors: background, surface, primary, secondary,
+// accent, text, muted. Here is the same idea as a green theme. Change a hex number
+// and the whole app changes.
 
 enum Theme {
-    static let brand = Color.dynamic(
-        light: Color(red: 0.06, green: 0.36, blue: 0.21),
-        dark: Color(red: 0.20, green: 0.62, blue: 0.38))
-    static let accent = Color(red: 0.18, green: 0.76, blue: 0.45)
+    // Aurora theme colors
+    static let base = Color(auroraHex: 0x06130D)        // background
+    static let surface = Color(auroraHex: 0x112219)
+    static let brand = Color(auroraHex: 0x22C55E)       // primary
+    static let teal = Color(auroraHex: 0x14B8A6)        // secondary
+    static let accent = Color(auroraHex: 0x34D399)
+    static let ink = Color.white                        // text
+    static let muted = Color(auroraHex: 0x8DA699)
+
+    // Extra colors for charts and chips
     static let gold = Color(red: 0.96, green: 0.72, blue: 0.20)
-    static let purple = Color(red: 0.55, green: 0.38, blue: 0.85)
-    static let orange = Color(red: 0.93, green: 0.50, blue: 0.22)
+    static let purple = Color(red: 0.62, green: 0.45, blue: 1.00)
+    static let orange = Color(red: 0.98, green: 0.55, blue: 0.25)
 
-    static let ink = Color.dynamic(
-        light: Color(red: 0.07, green: 0.15, blue: 0.10),
-        dark: Color(red: 0.93, green: 0.97, blue: 0.94))
-    static let muted = Color.dynamic(
-        light: Color(red: 0.30, green: 0.42, blue: 0.34),
-        dark: Color(red: 0.65, green: 0.75, blue: 0.69))
+    // Glass-like surfaces, like AuroraGlassCard
+    static let card = Color.white.opacity(0.05)
+    static let field = Color.white.opacity(0.08)
+    static let border = Color.white.opacity(0.12)
 
-    static let card = Color.dynamic(light: Color.white.opacity(0.88),
-                                    dark: Color.white.opacity(0.07))
-    static let border = Color.dynamic(light: Color(red: 0.78, green: 0.90, blue: 0.82),
-                                      dark: Color.white.opacity(0.10))
-    static let field = Color.dynamic(light: Color.white,
-                                     dark: Color.white.opacity(0.12))
+    /// Color of soft halos.
+    static let glow = brand
 
-    /// Color of the soft halo around cards (a little calmer in light mode).
-    static let glow = Color.dynamic(
-        light: Color(red: 0.18, green: 0.76, blue: 0.45).opacity(0.75),
-        dark: Color(red: 0.18, green: 0.76, blue: 0.45))
-
-    /// Glowing edge: green, then mint, then a small touch of gold.
+    /// Thin light edge for cards, like the AuroraGlassCard border.
     static let edge = LinearGradient(
-        colors: [
-            Color(red: 0.18, green: 0.76, blue: 0.45).opacity(0.90),
-            Color(red: 0.45, green: 0.95, blue: 0.70).opacity(0.40),
-            Color(red: 0.96, green: 0.72, blue: 0.20).opacity(0.50)
-        ],
+        colors: [Color.white.opacity(0.22), Color.white.opacity(0.07)],
         startPoint: .topLeading, endPoint: .bottomTrailing)
 
-    /// Fill for hero cards, buttons and selected pills: bright green sheen into deep green.
+    /// Like AuroraButton: primary to secondary, left to right.
     static let gradient = LinearGradient(
-        colors: [
-            Color.dynamic(light: Color(red: 0.12, green: 0.58, blue: 0.36),
-                          dark: Color(red: 0.25, green: 0.78, blue: 0.52)),
-            brand,
-            Color(red: 0.04, green: 0.28, blue: 0.16)
-        ],
-        startPoint: .topLeading, endPoint: .bottomTrailing)
+        colors: [brand, teal],
+        startPoint: .leading, endPoint: .trailing)
 
-    /// Soft green glow coming from the top, fading into the base color.
-    static let background = RadialGradient(
-        colors: [
-            Color.dynamic(light: Color(red: 0.70, green: 0.93, blue: 0.80),
-                          dark: Color(red: 0.07, green: 0.30, blue: 0.18)),
-            Color.dynamic(light: Color(red: 0.86, green: 0.95, blue: 0.90),
-                          dark: Color(red: 0.03, green: 0.11, blue: 0.07)),
-            Color.dynamic(light: Color(red: 0.94, green: 0.94, blue: 0.89),
-                          dark: Color(red: 0.02, green: 0.06, blue: 0.04))
-        ],
-        center: .top,
-        startRadius: 0,
-        endRadius: 720)
+    static let background = base
 }
 
 // MARK: - Components
 
 extension View {
-    /// Compact glow card: soft fill, a halo made of thin layered borders (no blur and no
-    /// shadow, so scrolling stays smooth) and a bright gradient edge.
+    /// Light card for lists: faint fill and a thin edge. No blur, so scrolling stays smooth.
     func cardStyle() -> some View {
-        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
         return self
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.card, in: shape)
-            .overlay(shape.stroke(Theme.glow.opacity(0.05), lineWidth: 8))
-            .overlay(shape.stroke(Theme.glow.opacity(0.10), lineWidth: 4))
-            .overlay(shape.strokeBorder(Theme.edge, lineWidth: 0.9))
+            .overlay(shape.strokeBorder(Theme.edge, lineWidth: 1))
+    }
+
+    /// Real glass card, like AuroraGlassCard. Use it only for one or two big cards.
+    func glassCardStyle(cornerRadius: CGFloat = 22) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        return self
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.ultraThinMaterial, in: shape)
+            .background(Color.white.opacity(0.035), in: shape)
+            .overlay(shape.strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
     }
 }
 
