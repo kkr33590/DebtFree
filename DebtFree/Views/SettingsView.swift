@@ -3,12 +3,19 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
 
-    /// Same key that BeamBorder reads.
+    /// Same keys that BeamBorder and AuroraGlowOverlay read.
     @AppStorage("borderBeamEnabled") private var beamEnabled = true
+    @AppStorage("auroraGlowEnabled") private var auroraEnabled = true
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Toggle("Aurora glow", isOn: $auroraEnabled)
+                } footer: {
+                    Text("Animated aurora glow along the edges of the screen. Turn it off to save battery.")
+                }
+
                 Section {
                     Toggle("Border beam", isOn: $beamEnabled)
                 } header: {
