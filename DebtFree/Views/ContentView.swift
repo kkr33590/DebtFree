@@ -12,7 +12,9 @@ struct ContentView: View {
 
     var body: some View {
         MainView()
+            .auroraGlow()
             .tint(Theme.brand)
+            .preferredColorScheme(.dark)
             .environment(\.font, Font.app(.body))
             .task(id: signature) {
                 await NotificationManager.requestAuthorization()
